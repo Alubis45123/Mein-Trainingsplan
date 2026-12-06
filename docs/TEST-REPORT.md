@@ -1,5 +1,7 @@
 # Testbericht für ÜBERMENSCH 2.1
 
+> **Historisches Dokument.** Browserprüfungen des Entwicklungsstands 2.1. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 **25 von 25 Tests im Hauptlauf bestanden.** Die Suite kombiniert Node-Tests und Chromium-Integration. Der separate Edge-Lauf bestand seine drei Browserprüfungen. Alle Browserdaten entstanden in isolierten Kontexten. Stand der Offline-Dateien ist `2b70c66f80ab7833`.
 
 ## Training

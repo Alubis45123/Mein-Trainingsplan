@@ -1,5 +1,7 @@
 # ÜBERMENSCH 2.0 · Historischer Stand
 
+> Dieser Meilenstein gehört zur Entwicklungsgeschichte. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand.
+
 Die aktuelle Überarbeitung steht im [Entwicklungsbericht 2.1](UEBERMENSCH-2.1.md).
 
 ## Lokale Vorschau und Bildnachweise

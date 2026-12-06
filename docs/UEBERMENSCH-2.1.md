@@ -1,5 +1,7 @@
 # ÜBERMENSCH 2.1
 
+> Dieser Meilenstein gehört zur Entwicklungsgeschichte. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand.
+
 [Lokale App](http://127.0.0.1:8765/) · [Timer](http://127.0.0.1:8765/#timer) · [Vier Ansichten vorher und nachher](screenshots/v21-vorher-nachher.jpg) · [Aufnahme bei 390 × 844](screenshots/motion-2.1-390.webm)
 
 ## Umsetzung

@@ -1,5 +1,7 @@
 # Bewegungsabläufe in ÜBERMENSCH 2.1
 
+> **Historisches Dokument.** Entwicklungsstand 2.1. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 Die folgende Tabelle beschreibt die in der lokalen App vorhandenen Sequenzen. Die Aufnahme der laufenden App stammt aus Chromium bei 390 × 844. [Interaktionsaufnahme](screenshots/motion-2.1-390.webm)
 
 | Ablauf | Bewegung und Zustand |

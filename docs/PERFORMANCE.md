@@ -1,5 +1,7 @@
 # Performance von ÜBERMENSCH 2.1
 
+> **Historisches Dokument.** Lokale Einzelmessungen des Entwicklungsstands 2.1. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 Chromium 156.0.8078.4 ohne sichtbares Browserfenster auf Windows, 390 × 844 CSS-Pixel, DPR 1, ANGLE auf AMD Radeon über D3D11. Jede Zeile stammt aus einer lokalen Einzelmessung.
 
 | Messgröße | Ergebnis |

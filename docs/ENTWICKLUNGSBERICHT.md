@@ -1,6 +1,6 @@
 # ÜBERMENSCH · Historische Übergabe 1.0
 
-Der aktuelle Stand ist im [Entwicklungsbericht 2.0](UEBERMENSCH-2.0.md) dokumentiert.
+Diese Übergabe dokumentiert die frühere lokale Entwicklungsversion 1.0. Der [Entwicklungsbericht 2.0](UEBERMENSCH-2.0.md) beschreibt den nächsten Meilenstein. Zum veröffentlichten App-Stand siehe den [finalen Entwicklungsbericht](FINAL.md).
 
 **6. Dezember 2026 · 0 € · dev/uebermensch**
 

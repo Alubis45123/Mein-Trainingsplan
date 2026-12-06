@@ -1,5 +1,7 @@
 # Design von ÜBERMENSCH 2.1
 
+> **Historisches Dokument.** Entwicklungsstand 2.1. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 Das Vier-Screen-Zielbild legt den visuellen Aufbau fest. Jede Ansicht besitzt ein Hauptinstrument. Die gemeinsame Umgebung läuft vom Sternenfeld über den beleuchteten Planetenrand bis zu den feinen warmen Kanten der Bedienelemente. Die Glasnavigation liegt am unteren Rand und markiert die Auswahl mit einem Leuchtfokus.
 
 ## Typografie

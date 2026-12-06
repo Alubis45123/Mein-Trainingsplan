@@ -1,5 +1,7 @@
 # Optik und Grafikbetrieb
 
+> **Historisches Dokument.** Grafikbetrieb des Entwicklungsstands 2.1. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 ## Wiedergabe in 2.1
 
 Drei statische Ebenen sichern die erste Darstellung. Die SVG-Unterlage zeichnet synchron mit dem Dokument. Eine eingebettete 244-Pixel-Aufnahme aus der eigenen Shader-Pipeline folgt ohne separaten Download. Das hochauflösende WebP wird beim Öffnen des Timers angefordert und ersetzt anschließend die kleine Aufnahme. Das nächste vollständig gezeichnete WebGL-Bild wird erst nach Bestätigung durch einen WebGL2-Fence eingeblendet. Die Darstellung geht bei Auflösungswechsel oder Kontextverlust sofort auf die statischen Ebenen zurück.

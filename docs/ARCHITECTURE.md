@@ -1,5 +1,7 @@
 # Architektur und Zustände
 
+> **Historisches Dokument.** Entwicklungsstand vor der finalen WebGL2-Anatomie. Der [finale Entwicklungsbericht](FINAL.md) dokumentiert den veröffentlichten App-Stand und die zugehörigen Prüfungen.
+
 Die App wird direkt aus statischen Dateien ausgeliefert. Der bestehende Startpfad und die lokalen Schlüssel bleiben kompatibel. Es gibt keinen Server für Trainingsdaten.
 
 | Bereich | Verantwortung |

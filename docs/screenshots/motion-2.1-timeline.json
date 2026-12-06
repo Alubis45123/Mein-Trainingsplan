@@ -1,0 +1,168 @@
+[
+  {
+    "time": 487,
+    "event": "fallback|Bereit"
+  },
+  {
+    "time": 5759,
+    "event": "webgl2|Bereit"
+  },
+  {
+    "time": 6380,
+    "event": "Kontakt",
+    "x": 60.75,
+    "y": 552.530029296875
+  },
+  {
+    "time": 6392,
+    "event": "webgl2|Zurückgesetzt"
+  },
+  {
+    "time": 6479,
+    "event": "timerStart",
+    "x": 195,
+    "y": 627.530029296875
+  },
+  {
+    "time": 6681,
+    "event": "webgl2|Pause läuft"
+  },
+  {
+    "time": 7680,
+    "event": "timerPause",
+    "x": 312,
+    "y": 627.530029296875
+  },
+  {
+    "time": 7694,
+    "event": "webgl2|Pausiert"
+  },
+  {
+    "time": 8476,
+    "event": "timerStart",
+    "x": 195,
+    "y": 627.530029296875
+  },
+  {
+    "time": 8479,
+    "event": "webgl2|Pause läuft"
+  },
+  {
+    "time": 9244,
+    "event": "recovery-optics",
+    "x": 304.20001220703125,
+    "y": 283.1700134277344
+  },
+  {
+    "time": 57469,
+    "event": "webgl2|Letzte zehn Sekunden"
+  },
+  {
+    "time": 67472,
+    "event": "webgl2|Pause beendet"
+  },
+  {
+    "time": 68845,
+    "event": "dashboard",
+    "x": 146.5,
+    "y": 811.5
+  },
+  {
+    "time": 69731,
+    "event": "training",
+    "x": 49.5,
+    "y": 811.5
+  },
+  {
+    "time": 70150,
+    "event": "weight",
+    "x": 340.5,
+    "y": 811.5
+  },
+  {
+    "time": 70809,
+    "event": "timer",
+    "x": 243.5,
+    "y": 811.5
+  },
+  {
+    "time": 70838,
+    "event": "fallback|Pause beendet"
+  },
+  {
+    "time": 71021,
+    "event": "webgl2|Pause beendet"
+  },
+  {
+    "time": 71099,
+    "event": "training",
+    "x": 49.5,
+    "y": 811.5
+  },
+  {
+    "time": 71502,
+    "event": "3",
+    "x": 194.99000549316406,
+    "y": 546.780029296875
+  },
+  {
+    "time": 72211,
+    "event": "2",
+    "x": 143.6999969482422,
+    "y": 546.780029296875
+  },
+  {
+    "time": 72828,
+    "event": "6",
+    "x": 348.8399963378906,
+    "y": 546.780029296875
+  },
+  {
+    "time": 73411,
+    "event": "3",
+    "x": 194.99000549316406,
+    "y": 546.780029296875
+  },
+  {
+    "time": 73516,
+    "event": "back",
+    "x": 339.5,
+    "y": 491.1600036621094
+  },
+  {
+    "time": 74177,
+    "event": "front",
+    "x": 287.5,
+    "y": 491.1600036621094
+  },
+  {
+    "time": 74235,
+    "event": "dashboard",
+    "x": 146.5,
+    "y": 811.5
+  },
+  {
+    "time": 74616,
+    "event": "Diagramm",
+    "x": 62.5,
+    "y": 549.7100219726562
+  },
+  {
+    "time": 75039,
+    "event": "weight",
+    "x": 340.5,
+    "y": 811.5
+  },
+  {
+    "time": 75496,
+    "event": "ms-save",
+    "x": 195,
+    "y": 337.8999938964844
+  },
+  {
+    "time": 75617,
+    "event": "Messreihe aktualisiert",
+    "retained": true,
+    "changed": true
+  }
+]

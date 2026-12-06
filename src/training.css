@@ -1,0 +1,72 @@
+.training-view { max-width: 700px; margin-inline: auto; }
+.training-layout { display: grid; }
+.day-heading { z-index: 1; position: relative; }
+.day-heading p { color: #fbbf83; font-size: 13px; margin: 4px 0 3px; text-transform: uppercase; letter-spacing: .13em; }
+.day-heading h1 { font-size: clamp(17px,4.7vw,32px); }
+.scanner { margin: 0; min-width: 0; position: relative; }
+.scanner-field { position: relative; isolation: isolate; height: clamp(326px,46svh,478px); margin-inline: calc(-1 * var(--gutter)); touch-action: pan-y pinch-zoom; overflow: hidden; }
+.scan-stars { position: absolute; inset: 4% 0 4%; background: radial-gradient(ellipse at 63% 45%,#10233492,transparent 71%); }
+.scan-instrument,.anatomy-canvas,.anatomy-poster { position:absolute; inset:0; width:100%;height:100%; pointer-events:none; }
+.scan-instrument { opacity:.9; }
+.anatomy-canvas,.anatomy-poster { display:block; object-fit:contain; object-position: center top;
+  mask-image:linear-gradient(black 86%,black 91%,transparent 100%); }
+.anatomy-canvas { opacity:0; }
+.scanner-field[data-atlas="live"] .anatomy-canvas { opacity:1; transition:opacity 140ms linear; }
+.scanner-field[data-atlas="live"] .anatomy-poster { opacity:0; transition:opacity 100ms linear 80ms; }
+.scan-foreground { position:absolute; pointer-events:none; inset:auto -17% -5%; height:24%;
+  background:url('../assets/cosmos/horizon.webp') center / cover no-repeat; transform:rotate(-7deg);mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at 63% 51%,black 20%,#0007 51%,transparent 73%); }
+.scan-light { position: absolute; inset: 4% 2% auto; height:32px; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg,transparent 4%,#69acff20 64%,#8cc6ff7f 87%,#f3fcff 92%,#a7d2f600);
+  mask-image:linear-gradient(90deg,transparent 1%,black 17%,black 80%,transparent); }
+.plate-labels { position:absolute; right:0; bottom:0; transform:translateY(17%); display:flex; padding:0 4px;
+  background:linear-gradient(165deg,#172231,#05070c 65%); border-radius:30px; border:1px solid #8a9db056; }
+.plate-labels button { min-height:44px;min-width:52px;border:0;background:transparent;color:var(--muted);font-size:12px; }
+.plate-labels .full-anatomy { padding-inline:8px; border-inline-start:1px solid #6175886e; }
+.plate-labels button[aria-pressed="true"] { color:var(--amber); text-decoration:underline; text-underline-offset:4px; }
+.world-week { position:relative; isolation:isolate; display:grid;grid-template-columns:repeat(7,minmax(0,1fr)); margin:10px -4px 4px; padding:3px 0; }
+.world-week::before { content:'';position:absolute;inset:30% 2% 5%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 30%,transparent 45%,#4483b047 48%,transparent 52%);
+  border-block:1px solid #aec8e248;border-radius:50%;transform:rotate(-2.2deg); }
+.world-day { display:grid;justify-items:center;align-items:center;gap:1px;min-height:59px;padding:0;
+  color:var(--ink);background:transparent;border:0;font-size:12px; }
+.world-day > span:last-child { position:relative;grid-row:1;text-transform:uppercase; }
+.world-day[aria-current] > span:last-child::after { content:'';position:absolute;bottom:-3px;left:23%;right:23%;height:1px;background:var(--blue); }
+.world-day[aria-pressed="true"] { color:var(--amber); }
+.world { display:grid;place-items:center;height:39px;width:100%;position:relative; }
+.world img { width:27px;height:auto;border-radius:50%;transition:transform 236ms var(--ease-out),filter 236ms var(--ease-out); }
+.world-day:nth-of-type(n+6) img { width:22px; }
+.world-day[aria-pressed="true"] img { transform:scale(1.05);filter:brightness(.76); }
+.world-day:active img { transform:scale(.88) translateY(2px); }
+.week-eclipse { --day:0; position:absolute;inset:auto auto 3px 0;width:calc(100% / 7);height:40px;
+  display:grid;place-items:center;pointer-events:none;transform:translateX(calc(100% * var(--day)));transition: transform 292ms cubic-bezier(.15,.83,.31,1.08); }
+.week-eclipse::after { content:'';width:35px;aspect-ratio:1;border-radius:50%;border:1px solid #ffe4bb;
+  border-color:#fff7d9 #b16a3f #feab63 #fff3d4;box-shadow:-1px -2px 6px #ffe2ae,inset 0 0 7px #ffcb86bb,0 0 16px #ee9b51ac; }
+.training-timer { min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;margin:6px 0 15px;
+  background:linear-gradient(150deg,#495969,#152132 33%,#7c5e48 74%,#f4c38d77);
+  clip-path:polygon(5% 0,95% 0,100% 30%,100% 70%,95% 100%,5% 100%,0 70%,0 30%);
+  color:var(--ink);text-transform:uppercase;text-decoration:none;font:400 11px/1.1 var(--display);letter-spacing:.11em;position:relative;isolation:isolate; }
+.training-timer::before { content:'';position:absolute;inset:1px;z-index:-1;clip-path:inherit;
+  background:radial-gradient(ellipse at 84% 100%,#7b43196f,transparent 40%),linear-gradient(176deg,#142130,#05080e 46%,#101924); }
+.training-timer:focus-visible { outline-offset:-4px; }
+.training-timer span { color:#ffe2ae;font-size:16px; }
+.day-details h2,.whole-week summary { font:400 12px/1.5 var(--display);margin:0 0 8px; }
+.training-view dl { margin:0; }
+.training-view dl > div { display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:8px 0;border-top:1px solid #647c9261; }
+.training-view dt { font-weight:600; }
+.training-view dd { margin:0;color:var(--muted);font-size:14px;text-align:right; }
+.day-details p:empty { display:none; }
+.whole-week { margin-top:15px;border-top:1px solid #647c9261; }
+.whole-week summary { cursor:pointer;min-height:44px;padding:14px 0; }
+.whole-week h3 { font-size:17px;color:var(--amber); }
+@media (min-width:780px) {
+  .training-view { max-width:1050px; }
+  .training-layout { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    grid-template-areas:'title scanner' 'week scanner' 'action scanner' 'details scanner';
+    grid-template-rows:auto auto auto 1fr;column-gap:44px; }
+  .day-heading { grid-area:title;padding-top:24px; } .scanner { grid-area:scanner; } .world-week { grid-area:week;margin-top:22px; }
+  .training-timer { grid-area:action; } .day-details { grid-area:details; } .scanner-field { height:min(62vw,638px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .world img,.week-eclipse,.anatomy-canvas,.anatomy-poster { transition:none !important; }
+}

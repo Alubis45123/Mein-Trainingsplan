@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 32" role="img" aria-label="ÜBERMENSCH">
+  <defs><linearGradient id="titanium" x2="0" y2="1"><stop stop-color="#fffaf1"/><stop offset=".64" stop-color="#e6ebf7"/><stop offset="1" stop-color="#99abc0"/></linearGradient></defs>
+  <g fill="none" stroke="url(#titanium)" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M3 9v14q0 3 4 3h16q4 0 4-3V9M10 3h3m5 0h3"/>
+    <path d="M37 9h19q5 0 5 4t-4 4.5q6 .5 6 4.5t-5 4H37V9zm0 8.5h20"/>
+    <path d="M95 9H73v17h22M73 17.5h17"/>
+    <path d="M105 26V9h20q5 0 5 4.5t-5 4.5h-20m15 0 11 8"/>
+    <path d="M141 26V9h2l13 11 13-11h2v17"/>
+    <path d="M205 9h-23v17h23m-23-8.5h18"/>
+    <path d="M216 26V9h2l20 17h2V9"/>
+    <path d="M275 9h-20q-4 0-4 4t4 4l16 1.4q4 .4 4 3.8t-4 3.8h-20"/>
+    <path d="M307 9h-16q-5 0-5 5v7q0 5 5 5h16"/>
+    <path d="M316 9v17m15-17v17m-15-8.5h15"/>
+  </g>
+</svg>

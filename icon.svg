@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#19291f"/><g fill="none" stroke="#b8f27b" stroke-width="32" stroke-linecap="round"><path d="M100 205v102M145 180v152M367 180v152M412 205v102M145 256h222"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ÜBERMENSCH">
+  <defs><radialGradient id="space" cx=".35" cy=".2" r="1"><stop stop-color="#293449"/><stop offset="1" stop-color="#080c12"/></radialGradient><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b2c1d0"/></linearGradient></defs>
+  <rect width="256" height="256" fill="url(#space)"/>
+  <g transform="translate(128 125) rotate(-23)" fill="none" stroke="#718194" stroke-width="1.7"><ellipse rx="101" ry="38" stroke-dasharray="146 22 92 999"/><ellipse rx="105" ry="42" stroke-opacity=".33" stroke-dasharray="108 64 58 999"/></g>
+  <path fill="url(#metal)" d="M73 87h20v48q0 34 35 34t35-34V87h20v50q0 53-55 53t-55-53z"/>
+  <path fill="#edb576" d="M92 62h20l-5 14H87zm58 0h20l-5 14h-20z"/>
+</svg>

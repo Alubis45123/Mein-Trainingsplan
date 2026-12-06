@@ -1,1 +1,112 @@
-const CACHE='mein-training-v3';const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k!=='mein-training-v3').map(k=>caches.delete(k))))]))});self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+// The generated block is refreshed with node tools/update-offline.mjs.
+const PREFIX = 'uebermensch:' + self.registration.scope + ':';
+// BEGIN PRECACHE
+const VERSION = "d8b7e6451aa99bc2";
+const FILES = [
+  "./assets/anatomy/atlas/0-back-wide.webp",
+  "./assets/anatomy/atlas/0-back.webp",
+  "./assets/anatomy/atlas/0-front-wide.webp",
+  "./assets/anatomy/atlas/0-front.webp",
+  "./assets/anatomy/atlas/1-back-wide.webp",
+  "./assets/anatomy/atlas/1-back.webp",
+  "./assets/anatomy/atlas/1-front-wide.webp",
+  "./assets/anatomy/atlas/1-front.webp",
+  "./assets/anatomy/atlas/2-back.webp",
+  "./assets/anatomy/atlas/2-front.webp",
+  "./assets/anatomy/atlas/3-back-wide.webp",
+  "./assets/anatomy/atlas/3-back.webp",
+  "./assets/anatomy/atlas/3-front-wide.webp",
+  "./assets/anatomy/atlas/3-front.webp",
+  "./assets/anatomy/atlas/4-back.webp",
+  "./assets/anatomy/atlas/4-front.webp",
+  "./assets/anatomy/atlas/5-back.webp",
+  "./assets/anatomy/atlas/5-front.webp",
+  "./assets/anatomy/atlas/mapping.json",
+  "./assets/anatomy/atlas/mesh.gz",
+  "./assets/anatomy/survey.webp",
+  "./assets/anatomy/world-0.webp",
+  "./assets/anatomy/world-1.webp",
+  "./assets/anatomy/world-2.webp",
+  "./assets/anatomy/world-3.webp",
+  "./assets/anatomy/world-4.webp",
+  "./assets/anatomy/world-5.webp",
+  "./assets/anatomy/world-6.webp",
+  "./assets/branding/apple-touch.png",
+  "./assets/branding/icon-192.png",
+  "./assets/branding/icon-512.png",
+  "./assets/branding/wordmark.svg",
+  "./assets/cosmos/horizon.webp",
+  "./assets/cosmos/ignition.webp",
+  "./assets/cosmos/plate.webp",
+  "./assets/cosmos/scatter.png",
+  "./assets/cosmos/transfer.png",
+  "./assets/fonts/Michroma.woff2",
+  "./assets/fonts/SpaceGrotesk.woff2",
+  "./assets/fonts/um-instrument.ttf",
+  "./icon.svg",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./src/anatomy.js",
+  "./src/app.js",
+  "./src/graphics/accretion.frag",
+  "./src/graphics/anatomy-scene.js",
+  "./src/graphics/engine.js",
+  "./src/graphics/motion.js",
+  "./src/graphics/orbits.js",
+  "./src/graphics/poster-preview.js",
+  "./src/measurements.css",
+  "./src/measurements.js",
+  "./src/measurements/data.js",
+  "./src/measurements/landscape.css",
+  "./src/measurements/landscape.js",
+  "./src/plan.js",
+  "./src/styles/shell.css",
+  "./src/timer.css",
+  "./src/timer.js",
+  "./src/training.css",
+  "./src/training.js"
+];
+// END PRECACHE
+const CACHE = PREFIX + VERSION;
+const entry = new URL('./index.html', self.registration.scope).href;
+
+self.addEventListener('install', event => {
+  // Leave the active worker in charge until its last client closes.
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    for (const name of names) {
+      if (name.startsWith(PREFIX) && name !== CACHE) await caches.delete(name);
+      if (name === 'mein-training-v3') {
+        const old = await caches.open(name);
+        const keys = await old.keys();
+        const originalURLs = ['./','./index.html','./icon.svg','./manifest.webmanifest']
+          .map(path => new URL(path,self.registration.scope).href);
+        if (keys.some(key => key.url === entry) && keys.every(key => originalURLs.includes(key.url))) {
+          await caches.delete(name);
+        }
+      }
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  const url = new URL(request.url);
+  const scope = new URL(self.registration.scope);
+  const shellNavigation = request.mode === 'navigate' &&
+    (url.pathname === scope.pathname || url.pathname === new URL(entry).pathname);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(shellNavigation ? entry : request);
+    return cached || fetch(request);
+  })());
+});

@@ -1,157 +1,55 @@
-# Mein Trainingsplan
+# ÜBERMENSCH
 
-[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-2ea44f?style=flat-square)](LICENSE)
-![Sprachen: Deutsch und Englisch](https://img.shields.io/badge/Sprachen-DE%20%7C%20EN-2563eb?style=flat-square)
-![Technologie: Vanilla JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=000)
-![PWA: installierbar](https://img.shields.io/badge/PWA-installierbar-6d54b5?style=flat-square)
+**Trainingssystem · Human Performance System**
 
-**Eine moderne, mobiloptimierte Fitness-App für Trainingsplanung und Fortschrittskontrolle.**
+Eine lokale, zweisprachige Trainings-PWA für den Einsatz zwischen zwei Sätzen. Die Wochenansicht beleuchtet die vorgesehenen Muskelgruppen auf einem interaktiven 3D-Muskelmodell. Der Countdown sitzt im Zentrum eines prozeduralen Gravitationsinstruments. Dashboard und Gewichtserfassung teilen sich eine maßstabstreue Messreihe vor einem räumlichen Referenzraster.
 
-Direkt im Browser nutzbar oder als Web-App auf dem Smartphone installierbar – ohne Registrierung und ohne zusätzlichen App-Store.
+![Vier mobile Ansichten der laufenden PWA](app-vorschau.png)
 
-[**App öffnen**](https://alubis45123.github.io/Mein-Trainingsplan/) · [**Quellcode ansehen**](https://github.com/Alubis45123/Mein-Trainingsplan)
-
-Mein Trainingsplan ist eine schlanke Fitness-Web-App, mit der ich meinen Trainingsalltag übersichtlich organisieren und meine körperliche Entwicklung verfolgen kann. Das Projekt ist für den Eigengebrauch entstanden, steht aber allen Interessierten kostenlos zur Verfügung – ohne Registrierung oder Abonnement.
-
-## App-Vorschau
-
-![Mein Trainingsplan: Trainingsplan, Fortschritt und Satzpausen-Timer](app-vorschau.png)
-
-
-## 📲 App installieren
-
-### Dein Training. Dein Fortschritt. Immer dabei.
-
-**Kostenlos. Ohne Anmeldung. Direkt startklar.**
-
-Mein Trainingsplan funktioniert auf Android, iPhone und Computer. Du brauchst keinen App Store und musst kein Benutzerkonto erstellen.
-
-### 🚀 [Jetzt Trainings-App öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)
-
-**📱 Android**
-
-In Google Chrome öffnen → Menü `⋮` → **App installieren** oder **Zum Startbildschirm hinzufügen**
-
-**🍎 iPhone**
-
-In Safari öffnen → **Teilen** → **Zum Home-Bildschirm** → **Hinzufügen**
-
-**💻 Computer**
-
-Einfach den App-Link im Browser öffnen und direkt loslegen.
-
----
-
-✅ **100 % kostenlos** · 🔒 **Ohne Anmeldung** · 🌍 **Deutsch & Englisch** · 📶 **Offline-Unterstützung**
-
-> **Hinweis:** Deine Gewichtseinträge und Einstellungen bleiben lokal auf deinem Gerät. Es gibt keine automatische Synchronisierung zwischen Geräten.
-
-
-*Die Fortschrittsansicht zeigt ausschließlich Beispieldaten.*
-
-## Funktionen
-
-- **Wöchentlicher Trainingsplan:** Übersicht über sieben Tage mit Muskelgruppen, Trainingsschwerpunkten und Regenerationstagen.
-- **Fortschritts-Dashboard:** Aktuelles Körpergewicht, Veränderungen und grafischer Gewichtsverlauf auf einen Blick.
-- **Gewichtserfassung:** Messwerte eintragen, Verlauf ansehen und Einträge bei Bedarf löschen.
-- **Satzpausen-Timer:** Voreinstellungen mit 60, 90, 120 oder 180 Sekunden sowie Start-, Pause-, Fortsetzen- und Zurücksetzen-Funktion.
-- **Sprachauswahl:** Jederzeit zwischen Deutsch (Standardsprache) und Englisch wechseln. Die Auswahl wird auf dem Gerät gespeichert.
-- **Ernährungsrichtwerte:** Allgemeine Orientierungswerte für Protein und Kreatin auf Grundlage des zuletzt eingetragenen Gewichts.
-- **Installierbare Web-App (PWA):** Zum Startbildschirm hinzufügen und zwischengespeicherte Inhalte offline verwenden.
-- **Datenschutzfreundlich:** Gewichtsdaten und Einstellungen bleiben lokal im Browser; ein Benutzerkonto ist nicht nötig.
-
-## Unser Trainingskonzept
-
-**5 Trainingstage. 2 Regenerationstage. Ein klares System.**
-
-Unser Trainingsplan verfolgt einen strukturierten Ansatz für regelmäßiges Krafttraining und Muskelaufbau. Die Muskelgruppen werden gezielt über die Woche verteilt, um unterschiedliche Trainingsschwerpunkte zu setzen und Erholungsphasen bewusst einzuplanen.
-
-### Der 5-Tage-Trainingssplit
-
-| Tag | Trainingsschwerpunkt |
-| --- | --- |
-| Montag | Brust & Schulter |
-| Dienstag | Rücken & Bizeps |
-| Mittwoch | Beine |
-| Donnerstag | Schulter & Brust |
-| Freitag | Beine & Bauch |
-| Samstag | Regeneration |
-| Sonntag | Regeneration |
-
-### Die Idee hinter dem Plan
-
-- **Gezielte Trainingsschwerpunkte:** Jeder Trainingstag konzentriert sich auf bestimmte Muskelgruppen.
-- **Wiederkehrende Belastungsreize:** Brust, Schultern und Beine werden mehrfach berücksichtigt.
-- **Klare Wochenstruktur:** Fünf Trainingstage schaffen eine feste Routine.
-- **Bewusste Regeneration:** Zwei trainingsfreie Tage bieten Raum für Erholung.
-- **Einfach und übersichtlich:** Keine unnötig komplizierten Vorgaben.
-
-### Unser Ziel
-
-Ein übersichtlicher Trainingsplan, der Kontinuität, Muskelaufbau und eine bewusste Belastungssteuerung unterstützt.
-
-**Train smart. Stay consistent. Make progress.**
-
-## Live-Demo
-
-**[Mein Trainingsplan ausprobieren](https://alubis45123.github.io/Mein-Trainingsplan/)**
-
-Die Oberfläche ist für Smartphones optimiert und lässt sich auch auf dem Desktop verwenden.
-
-## Verwendete Technologien
-
-- **HTML5** – Aufbau der Benutzeroberfläche
-- **CSS3** – Responsives Design und Gestaltung
-- **JavaScript (Vanilla JS)** – Interaktionen und App-Funktionen ohne Framework
-- **Web Storage (`localStorage`)** – Lokale Speicherung von Gewichtsdaten und Einstellungen
-- **Canvas API** – Darstellung der Fortschrittsdiagramme
-- **Service Worker und Web-App-Manifest** – PWA-Funktionalität und Offline-Cache
-- **GitHub Pages** – Veröffentlichung der Web-App
-
-Das Projekt benötigt weder ein Frontend-Framework noch ein Backend oder eine externe Datenbank.
+Die Portfolio-Aufnahmen stammen aus einem isolierten Desktop-Browser. Die sichtbaren Gewichte sind synthetische Testeinträge. Eine frische Installation startet mit einer leeren Gewichtshistorie. [Einzelaufnahmen](docs/screenshots/) · [Motion-Aufnahme bei 390 × 844](docs/screenshots/motion-final-390.webm) · [Entwicklungsbericht](docs/FINAL.md)
 
 ## Lokal starten
 
-1. Repository herunterladen oder klonen:
+Unter Windows im Projektordner **Start-UEBERMENSCH.cmd** ausführen. Alternativ in PowerShell starten.
 
-   ```bash
-   git clone https://github.com/Alubis45123/Mein-Trainingsplan.git
-   ```
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
 
-2. Projektordner öffnen und einen lokalen Webserver starten (für PWA-Tests empfohlen):
+[Lokale Vorschau öffnen](http://127.0.0.1:8765/). Mit Strg+C endet ein manuell gestarteter Server. Die statischen Dateien sind direkt lauffähig. ES-Module und Service Worker benötigen einen HTTP-Origin. Die App verwendet relative Pfade und funktioniert auch unter `/Mein-Trainingsplan/`.
 
-   ```bash
-   python -m http.server 8000
-   ```
+## Vier Ansichten
 
-3. Im Browser `http://localhost:8000` öffnen.
+| Ansicht | Aufgabe |
+| --- | --- |
+| Training | Den heutigen Schwerpunkt finden, zwischen den sieben Tagen wechseln und die hinterlegten Gruppen und Bereiche mit der anatomischen Darstellung vergleichen. Samstag und Sonntag sind Regenerationstage. |
+| Dashboard | Letztes Gewicht, Differenz zum ersten Eintrag, Anzahl und Datum der letzten Messung ablesen. Eine Berührung oder die Schaltflächen wählen historische Messpunkte. |
+| Timer | 60, 90, 120 oder 180 Sekunden wählen, starten, pausieren, fortsetzen und zurücksetzen. Die Restzeit folgt der gespeicherten Zielzeit, auch nach einem Wechsel der Ansicht. |
+| Gewicht | 30 bis 300 kg mit Punkt oder Komma eingeben. Ein erneuter Eintrag am selben lokalen Kalendertag aktualisiert die Tagesmessung. Historie, Löschung und die bisherigen Ernährungsrichtwerte bleiben erreichbar. |
 
-Die Benutzeroberfläche lässt sich auch direkt über `index.html` anzeigen. Für Service Worker wird jedoch eine unterstützte sichere Umgebung wie `localhost` oder HTTPS benötigt.
+## Daten und Offline-Betrieb
 
-## Datenschutz und Datenspeicherung
+Die bestehenden Schlüssel `gym-gewicht-v1`, `gym-timer-v1` und `gym-language-v1` bleiben gültig. Die App startet ohne Anmeldung. Gewichte und Timerzustand liegen im Browserprofil des jeweiligen Origins. Eine lokale Vorschau hat ihren eigenen Speicher. Browserdaten zu löschen kann die Historie entfernen.
 
-Gewichtseinträge, Timer-Zustand und Sprachauswahl werden lokal im Browser gespeichert. Die App benötigt keine Anmeldung und sendet diese Daten nicht an einen Server. Beim Löschen der Website-Daten oder beim Wechsel des Browsers beziehungsweise Geräts kann der gespeicherte Verlauf verloren gehen oder nicht mehr verfügbar sein.
+Nach dem ersten vollständigen Laden speichert der Service Worker auch die Fonts, Anatomiegrafik und Timer-Grafik für weitere Offline-Starts. Bei einem Update können geöffnete Ansichten ihre Cache-Version beibehalten, bis alle zugehörigen Fenster geschlossen sind. Auf dem Smartphone erfolgt die Installation über das Browsermenü bzw. unter iOS über das Teilen-Menü. Installation und Service Worker auf einem anderen Gerät erfordern einen sicheren Ursprung.
 
-## Entwicklung des Projekts
+### Prüfung auf einem eigenen Smartphone
 
-Ich habe die App entwickelt, um meinen persönlichen Trainingsalltag übersichtlich an einem Ort zu organisieren. Daraus ist ein öffentliches Portfolio-Projekt entstanden, das ich schrittweise erweitere.
+Die Standardvorschau ist an Loopback gebunden. Für einen reinen Layouttest im eigenen vertrauenswürdigen WLAN kann der Betreiber den Server selbst mit `python -m http.server 8766 --bind <eigene-LAN-IP>` starten und die LAN-IP mit Port 8766 auf dem Gerät aufrufen. Normales LAN-HTTP reicht für die Abnahme von Service Worker und Installation nicht aus. Dafür eine selbst eingerichtete und vom Gerät als vertrauenswürdig erkannte HTTPS-Testadresse verwenden. Nach dem Test den Server beenden. Im Entwicklungsauftrag wurde kein Netzwerkzugang nach außen eingerichtet.
 
-Bei der Umsetzung waren mir drei Dinge wichtig:
+## Gestaltung und Technik
 
-- **Einfacher Einstieg:** Die App soll ohne Konto oder komplizierte Einrichtung direkt funktionieren.
-- **Technische Grundlagen verstehen:** Die Benutzeroberfläche und Funktionen sind mit HTML, CSS und reinem JavaScript umgesetzt – bewusst ohne zusätzliches Frontend-Framework.
-- **Datenschutz und Offline-Nutzung:** Trainingsbezogene Eingaben bleiben auf dem Gerät; ein Service Worker ermöglicht die Nutzung zwischengespeicherter App-Dateien auch ohne Netzwerkverbindung.
+Vanilla-ES-Module, CSS, SVG, WebGL und ein Service Worker. Die Lokalversion verwendet eine gezeichnete Wortmarke, eigene gleichbreite Instrumentenziffern und lokal eingebundenes Space Grotesk und Michroma. Das Rendering des Timers folgt der Sichtbarkeit und der verfügbaren Grafikleistung. Für reduzierte Bewegung und fehlendes WebGL ist eine ruhige Darstellung vorgesehen. Berechnungen, Eingaben, Navigation und Countdown sind von der Grafik getrennt.
 
-Der aktuelle Fokus liegt auf einer stabilen, verständlichen Anwendung. Zusätzliche Funktionen werden erst ergänzt, wenn sie im Trainingsalltag wirklich sinnvoll sind.
+Die App nutzt native Bedienelemente, lesbare Zahlen als Text, sichtbaren Tastaturfokus und zweisprachige Statusmeldungen. Signalton und Hintergrundausführung hängen vom Browser und vom Zustand des Geräts ab. [Design](docs/DESIGN.md) · [Bewegung](docs/MOTION-SYSTEM.md) · [Shader](docs/SHADER-ENGINE.md) · [Architektur](docs/ARCHITECTURE.md)
 
-## Projektstatus
+## Entwicklung und Qualität
 
-Aktives, persönliches Entwicklerportfolio-Projekt. Erweiterte Trainingsanalysen oder eine geräteübergreifende Synchronisierung sind derzeit noch nicht implementiert.
+Die bestehende lokale Testumgebung nutzt Node und Playwright. Die genauen reproduzierbaren Testbefehle und die Grenzen der Geräteprüfung stehen im [Entwicklungsbericht](docs/FINAL.md). Nach jeder Änderung an Laufzeitdateien das Cache-Inventar aktualisieren.
 
-## Hinweis
+```powershell
+node tools/update-offline.mjs
+node tools/update-offline.mjs --check
+```
 
-Angaben zu Protein und Kreatin dienen ausschließlich der allgemeinen Orientierung und stellen keine individuelle medizinische oder ernährungswissenschaftliche Beratung dar.
-
-## Lizenz
-
-Dieses Projekt ist unter der MIT-Lizenz veröffentlicht. Weitere Informationen findest du in der Datei [LICENSE](LICENSE).
+[Performance-Messung](docs/PERFORMANCE.md) · [Lizenzen und verwendete Skills](docs/THIRD-PARTY-NOTICES.md) · [MIT-Lizenz](LICENSE)

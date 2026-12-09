@@ -1,3 +1,7 @@
+import {motionPreference,feedback} from './preferences.js';
+import {settingsLanguage} from './settings.js';
+import {changeSky} from './graphics/universe.js';
+import {scene} from './audio.js';
 import { createRefraction, morphGlyph } from './graphics/motion.js';
 import { renderTraining } from './training.js';
 import { initTimer, renderTimer } from './timer.js';
@@ -20,7 +24,7 @@ let active = '';
 let cleanup;
 let transition;
 let currentDay = '';
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = motionPreference;
 const warped = createRefraction(document.querySelector('.universe'),motion);
 const reticles=links.map(link=>morphGlyph(link.querySelector('.dock-reticle'),
   [2,13,3,13,3,14,2,14,25,13,26,13,26,14,25,14],
@@ -64,6 +68,7 @@ function syncDate() {
 }
 
 function translateShell() {
+  settingsLanguage(language);
   const t = strings[language];
   document.documentElement.lang = language;
   document.title = 'ÜBERMENSCH · ' + t.subtitle;
@@ -90,6 +95,9 @@ function mount(next, animate = true) {
   root.dataset.view = active;
   document.body.dataset.scene = active;
   cleanup = screens[active](root, language);
+  changeSky();
+  scene(active);
+  if(previous && previous!==active)feedback("navigate");
   const position = links.findIndex(link => link.dataset.route === active);
   nav.firstElementChild.style.setProperty('--active-index', String(position));
   for (const [index,link] of links.entries()) {

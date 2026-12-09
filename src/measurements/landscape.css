@@ -1,39 +1,21 @@
-.ms-land .ms-field {
-  background: radial-gradient(ellipse at 60% 83%,#153350b0,transparent 71%),linear-gradient(180deg,#04070bec,#080f19a0);
-  border-inline: 1px solid #6b819426;
-}
-.ms-land .ms-field::before { opacity:.15; }
-.ms-land .ms-chart { height:clamp(177px,26vw,264px); }
-.ms-axis-frame,.ms-axis-tick { stroke:#9fb7d2a3; fill:none; stroke-width:.7; }
-.ms-axis-tick { opacity:.78; }
-.ms-terrain { transform-origin: 50% 90%; }
-.ms-terrain-face { stroke:none; }
-.ms-terrain-face-0 { fill:#5699d115; }
-.ms-terrain-face-1 { fill:#768fb723; }
-.ms-terrain-face-2 { fill:#b8d3f72c; }
-.ms-terrain-lines,.ms-terrain-diagonal,.ms-terrain-crests { fill:none; stroke-linejoin:round; }
-.ms-terrain-lines { stroke:#8bb5df; opacity:.46; stroke-width:.52; }
-.ms-terrain-diagonal { stroke:#4d8ec9; opacity:.33; stroke-width:.42; }
-.ms-terrain-crests { stroke:#e3efff; opacity:.42; stroke-width:.78; }
-.ms-land .ms-path { stroke:#ffe2ae; stroke-width:1.55; stroke-dasharray:none; animation:none; }
-.ms-land .ms-aura { stroke:#e77b38; stroke-width:5; opacity:.61; filter:blur(2.2px); animation:none; }
-.ms-land .ms-marks { animation:none; }
-.ms-data-sweep,.ms-update-path {
-  fill:none; stroke:#fff5d8; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
-  filter:drop-shadow(0 0 5px #f6a14e); opacity:0;
-}
-.ms-data-sweep { stroke-dasharray:.19 .81; }
-.ms-land .ms-chart :is(.ms-axis-weight,.ms-axis-date) { fill:#e1eaf6; font-variant-numeric:tabular-nums; }
-.ms-land .ms-axis-date { font-size:11.5px; }
-.ms-land .ms-marker-halo { transform-box:fill-box; }
-.ms-grid-label { display:flex; align-items:center; gap:5px; font-size:10px; color:#b8cbe3; line-height:1.25; padding: 2px 0; }
-.ms-grid-label::before { content:''; width:12px; height:7px; background: repeating-linear-gradient(90deg,transparent 0 2px,#7cb0dd 2px 3px); border-block:1px solid #7cb0dd; transform:skewX(-19deg); }
-.ms-land .ms-ocular {
-  width:47px; aspect-ratio:1; border:1px solid #c1d9f4ab; border-radius:50%; position:relative; margin-bottom:6px;
-  box-shadow:inset 0 0 22px #4884bc42,0 0 23px #3a78af42;
-  background:radial-gradient(circle,#fff2d7 1.5px,#e6a75965 2px,transparent 5px),
-    linear-gradient(#8ab4e79c,#8ab4e79c) center/1px 65% no-repeat,
-    linear-gradient(#8ab4e79c,#8ab4e79c) center/65% 1px no-repeat;
-}
-.ms-land .ms-ocular::after { content:''; position:absolute; inset:8px; border-radius:50%; border:1px dashed #b6d2eca6; }
-@media (max-width:580px) { .ms-weight .ms-land .ms-chart { height:148px; } }
+.ms-field{position:relative;margin-top:12px}
+.ms-chart{width:100%;height:clamp(153px,21svh,236px);display:block;touch-action:pan-y pinch-zoom}
+.ms-chart text{fill:#cfdbf2;font-size:12px}
+.ms-axis-frame,.ms-axis-tick,.ms-guide,.ms-path,.ms-update-path,.ms-data-sweep,.ms-target-cross,.ms-marker-halo{fill:none}
+.ms-axis-frame{stroke:#ccddff3d}
+.ms-axis-tick{stroke:#b9cef827;stroke-width:.9}
+.ms-path{stroke:#a7d6ff;stroke-width:2.5;stroke-linejoin:round}
+.ms-marks,.ms-marker-core{fill:#eff8ff;stroke:#7abafa;stroke-width:1.4}
+.ms-guide{stroke:#dce6ff54;stroke-dasharray:3 5}
+.ms-marker-halo{stroke:#ffcb8a;stroke-width:2;transform-box:fill-box;transform-origin:center}
+.ms-marker-core{fill:#ffcd90;stroke:#fff4dc}
+.ms-target-cross{display:none}
+.ms-data-sweep,.ms-update-path{stroke:#fff1da;stroke-width:3;opacity:0}
+.ms-data-sweep{stroke-dasharray:.19 .81}
+.ms-inspect{font-size:14px;font-weight:600;margin-top:5px}
+.ms-step{display:flex}
+.ms-step button{font-size:25px;border-radius:50%;background:#bdceff12;margin-left:3px}
+.ms-chart-empty{position:absolute;inset:0;display:grid;align-content:center;text-align:center;gap:8px;color:var(--muted);font-size:14px}
+.ms-chart-empty strong{color:white;font-size:17px}
+.ms-ocular{width:32px;height:32px;border:1px solid #b1d5ff70;border-radius:50%;margin:0 auto 8px;background:radial-gradient(circle,#fff 2px,#739aff55 3px,transparent 65%)}
+@media(max-width:365px){.ms-land-head h2{font-size:16px}.ms-legend,.ms-selection{font-size:12px}}

@@ -62,8 +62,11 @@ test('Cold optical underlay paints while poster and GPU are delayed, then reveal
     assert.ok(current>settled*.55,'no dark resume frame: '+current);
   }
   assert.ok(await stage.locator('canvas').evaluate(canvas=>canvas===window.qaCanvas));
+  await page.evaluate(()=>document.addEventListener('pointerdown',()=>{
+    window.rippleStarted=document.querySelector('.contact-ripple').getAnimations().length>0;
+  },{once:true}));
   await page.mouse.click(305,280);
-  assert.ok(await page.locator('.contact-ripple').evaluate(e=>e.getAnimations().length));
+  assert.equal(await page.evaluate(()=>window.rippleStarted),true);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.waitForSelector('.recovery-field[data-renderer="fallback"]');
   assert.equal(await page.locator('.contact-ripple').evaluate(e=>e.getAnimations().length),0);

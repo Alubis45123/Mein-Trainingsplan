@@ -84,7 +84,10 @@ test('Renderer compiles, animates, suspends, resizes, recovers context and relea
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(()=>window.draws.length),count);
   };
-  await stopped();
+  const paused=await page.locator('#timerDisplay').textContent();
+  const count=await page.evaluate(()=>window.draws.length);
+  await page.waitForFunction(n=>window.draws.length>n+2,count);
+  assert.equal(await page.locator('#timerDisplay').textContent(),paused);
   await page.locator('#timerStart').click();
   await page.evaluate(()=>{
     Object.defineProperty(document,'hidden',{value:true,configurable:true});
@@ -142,7 +145,7 @@ test('Absent WebGL uses the optical plate and keeps all controls usable', {timeo
   assert.equal(await field.getAttribute('data-phase'),'paused');
 });
 
-test('One completion pulse and one oscillator after repeated foreground wake events', {timeout:40_000}, async t=>{
+test('One completion pulse and zero oscillators after repeated foreground wake events', {timeout:40_000}, async t=>{
   const {context,url}=await fixture(t);
   const page=await context.newPage();
   await page.addInitScript(()=>{
@@ -165,7 +168,7 @@ test('One completion pulse and one oscillator after repeated foreground wake eve
     for(let i=0;i<10;i++) document.dispatchEvent(new Event('visibilitychange'));
     await navigator.locks.request('gym-timer-v1',()=>{});
   });
-  assert.deepEqual(await page.evaluate(()=>[window.completions,window.tones]),[1,1]);
+  assert.deepEqual(await page.evaluate(()=>[window.completions,window.tones]),[1,0]);
   assert.equal(await page.locator('#timerDisplay').textContent(),'00:00');
   await page.reload();
   assert.equal(await page.locator('#timerDisplay').textContent(),'00:00');

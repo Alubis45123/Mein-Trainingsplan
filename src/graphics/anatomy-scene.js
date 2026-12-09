@@ -1,3 +1,4 @@
+import {motionPreference} from '../preferences.js';
 // The anatomical mesh is authored data. Only lighting, view projection and selection run here.
 const vertex = `#version 300 es
 layout(location=0) in vec3 position;
@@ -56,16 +57,17 @@ void main(){
     float deepTone=.76+.24*smoothstep(.03,1.4,localPosition.y);
     float joint=(flags & 64u)!=0u ? .67 : 1.;
     if((flags & 128u)!=0u) fiber*=.16;
-    vec3 material=vec3(.021,.028,.040)*(1.+fiber*.065)*joint;
+    vec3 material=vec3(.046,.063,.108)*(1.+fiber*.065)*joint;
     vec3 silver=vec3(.81,.88,.97);
     vec3 light=material*(1.+3.35*diff+.78*max(0.,dot(n,fill)));
     light+=silver*(highlight(n,eye,key,20.)*.34+highlight(n,eye,key,76.)*.76);
-    light+=vec3(.28,.47,.74)*edge*(.14+fresnel*1.22);
+    light+=vec3(.39,.46,1.)*edge*(.14+fresnel*1.22);
     light+=silver*pow(fresnel,1.4)*pow(max(0.,dot(n,key)+.34),3.)*.62;
+    light+=vec3(.24,.40,.72)*highlight(n,eye,fill,14.)*.32;
     light+=vec3(.06,.069,.081)*facing*.30;
     float selected=float((flags & (1u<<uint(day)))!=0u);
     float plane=exp(-abs(localPosition.y-scan)*55.);
-    vec3 amber=vec3(1.,.51,.155);
+    vec3 amber=vec3(1.,.39,.103);
     float reveal=mix(.72,1.0,activation);
     vec3 ember=amber*(.045+.25*diff+.58*fresnel);
     ember+=vec3(1.,.89,.69)* (.76*highlight(n,eye,key,29.)+.47*highlight(n,eye,key,91.));
@@ -153,7 +155,7 @@ export function attachAnatomy(field, access) {
   const canvas=field.querySelector('.anatomy-canvas');
   const controller=new AbortController();
   const options={signal:controller.signal};
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=motionPreference;
   const still=()=>field.dataset.atlas='poster';
   let gl, renderer, request=0, visible=false, disposed=false, lost=false, failed=false;
   const cameraGoal=({day,side,wide})=>anatomyPose(day,side,wide);

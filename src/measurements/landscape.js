@@ -1,3 +1,4 @@
+import {motionPreference} from '../preferences.js';
 import { chartGeometry } from './data.js';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -20,7 +21,6 @@ export function landscapeMarkup(t) {
     <div class="ms-field"><svg class="ms-chart" aria-hidden="true" focusable="false"></svg>
       <div class="ms-chart-empty" hidden><span class="ms-ocular" aria-hidden="true"></span><strong>${t.first}</strong><span>${t.firstHint}</span></div>
     </div>
-    <div class="ms-grid-label" hidden>${t.grid}</div>
     <div class="ms-inspect" hidden>
       <div class="ms-selection" aria-live="polite" aria-atomic="true"></div>
       <div class="ms-step">
@@ -33,48 +33,13 @@ export function landscapeMarkup(t) {
 
 const coordinate = ({x,y}) => `${x.toFixed(2)} ${y.toFixed(2)}`;
 const combine = points => points.length ? 'M'+points.map(coordinate).join('L') : '';
-// Only the amber plane encodes measured values. The cold grid is an optical reference.
-function paintTerrain(group, box, visible) {
-  if (!visible) { group.replaceChildren(); return; }
-  const {left,right,top,bottom}=box;
-  const columns=37, rows=13;
-  const peak=(x,z,cx,cz,sx,sz)=>Math.exp(-((x-cx)**2/sx+(z-cz)**2/sz));
-  const field=(x,z)=>(
-    .82*peak(x,z,.67,.67,.021,.065)+.53*peak(x,z,.28,.59,.010,.082)+
-    .43*peak(x,z,.85,.77,.007,.063)+.19*peak(x,z,.49,.4,.037,.13)
-  )*(.88+.12*Math.cos(x*112+z*24))+.09*Math.sin(x*39+z*21)**2;
-  const points=Array.from({length:rows+1},(_,j)=>Array.from({length:columns+1},(_,i)=>{
-    const x=i/columns,z=j/rows,h=field(x,z);
-    return {
-      x:left+(right-left)*(.51+(x-.51)*(1-.37*z)+.115*z),
-      y:bottom+1-(bottom-top)*(.25*z+.66*h),
-    };
-  }));
-  const edges=[], facets=[[],[],[]];
-  for(let j=rows-1;j>=0;j--){
-    for(let i=0;i<columns;i++){
-      const a=points[j][i],b=points[j][i+1],c=points[j+1][i],d=points[j+1][i+1];
-      if(j%2===0) edges.push(combine([c,b]));
-      facets[Math.min(2,Math.max(0,Math.floor((a.y-d.y+8)/7)))].push(combine([a,b,d,c])+'Z');
-    }
-  }
-  const lateral=points.map(combine).join('');
-  const transverse=points[0].map((_,i)=>combine(points.map(row=>row[i]))).join('');
-  group.replaceChildren(
-    ...facets.map((cells,i)=>svg('path',{class:'ms-terrain-face ms-terrain-face-'+i,d:cells.join('')})),
-    svg('path',{class:'ms-terrain-diagonal',d:edges.join('')}),
-    svg('path',{class:'ms-terrain-lines',d:lateral+transverse}),
-    svg('path',{class:'ms-terrain-crests',d:[points[3],points[6],points[9]].map(combine).join('')})
-  );
-}
-
 function paintAxes(group, entries, box, ticks, lang) {
   const {left,right,top,bottom}=box;
   const frame = `M${left} ${top}V${bottom}H${right}M${right} ${top}v8M${right-8} ${top}h8`;
   const content = [svg('path',{class:'ms-axis-frame',d:frame})];
   if (!entries.length) { group.replaceChildren(); return; }
   for(const {y,value} of ticks) {
-    content.push(svg('path',{class:'ms-axis-tick',d:`M${left} ${y}h5m${right-left-10} 0h5`}),
+    content.push(svg('path',{class:'ms-axis-tick',d:`M${left} ${y}H${right}`}),
       svg('text',{class:'ms-axis-weight',x:left-8,y:y+4,'text-anchor':'end'},value.toLocaleString(lang)));
   }
   const first=entries[0],last=entries.at(-1),dateY=bottom+19;
@@ -96,13 +61,15 @@ export function mountLandscape(figure, lang) {
   const prev = figure.querySelector('.ms-prev'), next = figure.querySelector('.ms-next');
   const listeners = new AbortController();
   const options = {signal:listeners.signal};
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const relief = svg('g',{class:'ms-terrain'});
-  const gridLabel = figure.querySelector('.ms-grid-label');
+  const motion=motionPreference;
+  const gradient=svg('linearGradient',{id:'weight-fill',x2:0,y2:1});
+  gradient.append(svg('stop',{offset:0,'stop-color':'#91caff','stop-opacity':.32}),
+    svg('stop',{offset:1,'stop-color':'#9b96ff','stop-opacity':.015}));
+  const defs=svg('defs');defs.append(gradient);
   const axes = svg('g',{class:'ms-axes'});
   const series = svg('g',{class:'ms-series'});
   const line = svg('path',{class:'ms-path'});
-  const aura = svg('path',{class:'ms-aura'});
+  const area=svg('path',{fill:'url(#weight-fill)'});
   const sweep = svg('path',{class:'ms-data-sweep',pathLength:1});
   const marks = svg('path',{class:'ms-marks'});
   const updateGlow = svg('path',{class:'ms-update-path'});
@@ -111,9 +78,9 @@ export function mountLandscape(figure, lang) {
   const halo = svg('circle',{r:9,class:'ms-marker-halo'});
   indicator.append(halo,svg('circle',{r:3.2,class:'ms-marker-core'}),
     svg('path',{class:'ms-target-cross',d:'M-16 0h5m22 0h5M0-16v5m0 22v5'}));
-  drawing.append(relief,axes,series);
+  drawing.append(defs,axes,series);
   let entries=[], points=[], selection=-1, box;
-  let width=0, height=0, pulse, emphasis, awakening, sight;
+  let width=0, height=0, pulse, emphasis, awakening;
 
   function select(index, animate = false) {
     if (!points.length) return;
@@ -134,25 +101,23 @@ export function mountLandscape(figure, lang) {
   function draw() {
     const nextWidth = Math.max(100,Math.round(drawing.clientWidth));
     const nextHeight = Math.max(100,Math.round(drawing.clientHeight));
-    const terrainChanged = !box || width!==nextWidth || height!==nextHeight || relief.hasChildNodes()!==Boolean(entries.length);
     width=nextWidth; height=nextHeight;
     box={left:38,right:width-18,top:19,bottom:height-27};
     drawing.setAttribute('viewBox',`0 0 ${width} ${height}`);
     const geometry=chartGeometry(entries,box);
     points=geometry?.points ?? [];
     paintAxes(axes,entries,box,geometry?.ticks ?? [],lang);
-    if (terrainChanged) paintTerrain(relief,box,Boolean(entries.length));
     if (!geometry) { series.replaceChildren(); return; }
     if (!marks.parentNode) series.append(updateGlow,marks,cursor,indicator);
     if (entries.length>1) {
       const path=combine(points);
       line.setAttribute('d',path);
-      aura.setAttribute('d',path);
+      area.setAttribute('d',path+`L${points.at(-1).x} ${box.bottom}H${points[0].x}Z`);
       sweep.setAttribute('d',path);
-      if (!line.parentNode) series.prepend(aura,line,sweep);
+      if (!line.parentNode) series.prepend(area,line,sweep);
     } else {
       line.remove();
-      aura.remove();
+      area.remove();
       sweep.remove();
     }
     const dots=points.map(({x,y})=>`M${(x-2.5).toFixed(2)} ${y.toFixed(2)}a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`).join('');
@@ -172,13 +137,11 @@ export function mountLandscape(figure, lang) {
     selection=entries.length-1;
     empty.hidden=Boolean(entries.length);
     details.hidden=!entries.length;
-    gridLabel.hidden=!entries.length;
     figure.classList.toggle('has-data',Boolean(entries.length));
     emphasis?.cancel();
     draw();
     if (firstCapture && !motion.matches) {
       awakening=sweep.animate([{strokeDashoffset:1,opacity:.8},{strokeDashoffset:-.23,opacity:0}],{duration:860,easing:'cubic-bezier(.26,.64,.26,1)'});
-      sight=relief.animate([{transform:'translate(8px,11px) scale(.93,.88)',opacity:.43},{transform:'none',opacity:1}],{duration:540,easing:'cubic-bezier(.16,.76,.32,1)'});
     }
     if (!showChange) return;
     const at=edited[0];
@@ -197,14 +160,7 @@ export function mountLandscape(figure, lang) {
       if(points[middle].x<x) lo=middle+1; else hi=middle;
     }
     if(lo>0 && Math.abs(points[lo-1].x-x)<Math.abs(points[lo].x-x)) lo--;
-    if(lo!==selection) {
-      const shift=Math.sign(lo-selection);
-      select(lo,true);
-      if(!motion.matches){
-        sight?.cancel();
-        sight=relief.animate([{transform:'translateX('+shift*4+'px) skewX('+shift*1.6+'deg)'},{transform:'none'}],{duration:340,easing:'cubic-bezier(.17,.8,.25,1)'});
-      }
-    }
+    if(lo!==selection)select(lo,true);
   }
   drawing.addEventListener('click',inspect,options);
   drawing.addEventListener('pointerdown',event=>{
@@ -218,11 +174,11 @@ export function mountLandscape(figure, lang) {
   prev.addEventListener('click',()=>select(selection-1,true),options);
   next.addEventListener('click',()=>select(selection+1,true),options);
   motion.addEventListener('change',()=>{
-    if (motion.matches) { pulse?.cancel(); emphasis?.cancel(); awakening?.cancel(); sight?.cancel(); }
+    if (motion.matches) { pulse?.cancel(); emphasis?.cancel(); awakening?.cancel(); }
   },options);
   const resize=new ResizeObserver(()=>{
     if (drawing.clientWidth!==width || drawing.clientHeight!==height) draw();
   });
   resize.observe(drawing);
-  return {update,destroy(){ resize.disconnect(); listeners.abort(); pulse?.cancel(); emphasis?.cancel(); awakening?.cancel(); sight?.cancel(); }};
+  return {update,destroy(){ resize.disconnect(); listeners.abort(); pulse?.cancel(); emphasis?.cancel(); awakening?.cancel(); }};
 }

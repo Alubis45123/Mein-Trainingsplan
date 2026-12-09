@@ -1,5 +1,5 @@
+import {motionPreference} from './preferences.js';
 import firstPlate from './graphics/poster-preview.js';
-import { outerOrbits } from './graphics/orbits.js';
 import { morphGlyph } from './graphics/motion.js';
 
 export const TIMER_KEY = 'gym-timer-v1';
@@ -92,31 +92,9 @@ export function initTimer() {
     let unsaved = false;
     const clock = createClock(readRecord(),Date.now,record => { unsaved = !writeRecord(record); });
     const listeners = new Set();
-    let timeout = 0, audio = null, claiming = false;
-    function prepareAudio() {
-        try {
-            const Audio = window.AudioContext || window.webkitAudioContext;
-            if (!Audio) return;
-            audio ??= new Audio();
-            if (audio.state === 'suspended') void audio.resume().catch(() => {});
-        } catch { /* The visual signal stays available. */ }
-    }
-    function chime() {
-        if (!audio || audio.state !== 'running' || document.hidden) return;
-        try {
-            const tone = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime;
-            tone.frequency.value = 880;
-            gain.gain.setValueAtTime(.0001,t);
-            gain.gain.exponentialRampToValueAtTime(.08,t+.017);
-            gain.gain.exponentialRampToValueAtTime(.0001,t+.30);
-            tone.connect(gain); gain.connect(audio.destination);
-            tone.start(t); tone.stop(t+.32);
-            tone.onended = () => {tone.disconnect(); gain.disconnect();};
-        } catch { /* Audio availability depends on the device. */ }
-    }
+    let timeout=0, claiming=false;
     function publish(event) {
         if (!event) return;
-        if (event === 'complete') chime();
         const state = clock.snapshot();
         for (const listener of listeners) listener(state,event);
     }
@@ -157,12 +135,6 @@ export function initTimer() {
             refresh();
         }
     });
-    // A restored running timer can regain audio permission on the next gesture.
-    function unlockRestoredAudio() {
-        if (clock.snapshot().running) prepareAudio();
-    }
-    document.addEventListener('pointerdown',unlockRestoredAudio);
-    document.addEventListener('keydown',unlockRestoredAudio);
     document.addEventListener('visibilitychange', refresh);
     window.addEventListener('pageshow',refresh);
     service = {
@@ -172,7 +144,7 @@ export function initTimer() {
         action(action, seconds) {
             if (action === 'start') {
                 if (clock.snapshot().running) return;
-                prepareAudio();
+
                 publish(clock.start());
             } else if (action === 'pause') {
                 const state = clock.snapshot();
@@ -188,8 +160,8 @@ export function initTimer() {
 }
 
 const copy = {
-    de: {storage:'Der Timer ist nur in diesem Fenster verfügbar. Der Browser konnte den Timer nicht speichern.', title:'Satzpause', interval:'Pausendauer', remaining:'Verbleibende Zeit', start:'Start', pause:'Pause', reset:'Zurücksetzen', restart:'Neustart', resume:'Weiter', idle:'Bereit', running:'Pause läuft', paused:'Pausiert', completed:'Pause beendet', resetState:'Zurückgesetzt', final:'Letzte zehn Sekunden', note:'Die Zeit läuft beim App-Wechsel weiter. Im Hintergrund oder bei gesperrtem Bildschirm kann der Ton ausbleiben.', minute:'Minute', minutes:'Minuten', second:'Sekunde', seconds:'Sekunden'},
-    en: {storage:'This timer is available in this window only. The browser could not save it.', title:'Rest timer', interval:'Rest interval', remaining:'Time remaining', start:'Start', pause:'Pause', reset:'Reset', restart:'Restart', resume:'Resume', idle:'Ready', running:'Rest in progress', paused:'Paused', completed:'Rest finished', resetState:'Reset', final:'Final ten seconds', note:'Time continues when you switch apps. The alert may be silent in the background or when the screen is locked.', minute:'minute', minutes:'minutes', second:'second', seconds:'seconds'}
+    de: {storage:'Der Timer ist nur in diesem Fenster verfügbar. Der Browser konnte den Timer nicht speichern.', title:'Satzpause', interval:'Pausendauer', remaining:'Verbleibende Zeit', start:'Start', pause:'Pause', reset:'Zurücksetzen', restart:'Neustart', resume:'Weiter', idle:'Bereit', running:'Pause läuft', paused:'Pausiert', completed:'Pause beendet', resetState:'Zurückgesetzt', final:'Letzte zehn Sekunden', note:'Die Zeit läuft auch beim App-Wechsel weiter.', minute:'Minute', minutes:'Minuten', second:'Sekunde', seconds:'Sekunden'},
+    en: {storage:'This timer is available in this window only. The browser could not save it.', title:'Rest timer', interval:'Rest interval', remaining:'Time remaining', start:'Start', pause:'Pause', reset:'Reset', restart:'Restart', resume:'Resume', idle:'Ready', running:'Rest in progress', paused:'Paused', completed:'Rest finished', resetState:'Reset', final:'Final ten seconds', note:'Time keeps running when you switch apps.', minute:'minute', minutes:'minutes', second:'second', seconds:'seconds'}
 };
 const play = '<path class="ignition-glyph" fill="currentColor" stroke="none"/>';
 const bars = '<path d="M8 5v14M16 5v14"/>';
@@ -223,19 +195,7 @@ function fallbackOptics() {
 }
 
 function timeScale() {
-    const ticks = Array.from({length: 120}, (_, i) =>
-        '<path d="M200 25v'+ (i%10===0 ? 11 : i%5===0 ? 6 : 3) +'" transform="rotate('+ (i*3) +' 200 200)"/>').join('');
-    return `<svg class="recovery-ruler" viewBox="0 0 400 400" aria-hidden="true">
-        <defs><linearGradient id="recovery-metal" x1="0%" y1="100%" x2="72%" y2="0%">
-          <stop stop-color="#657992"/><stop offset=".23" stop-color="#acc8eb"/><stop offset=".52" stop-color="#825b3e"/>
-          <stop offset=".74" stop-color="#ffbf70"/><stop offset=".89" stop-color="#fff5df"/><stop offset="1" stop-color="#f8a653"/>
-        </linearGradient></defs>
-        <g class="chrono-ticks">${ticks}</g>
-        <circle class="chrono-rail" cx="200" cy="200" r="160"/>
-        <circle class="chrono-sweep-shadow" cx="200" cy="200" r="160" pathLength="1" transform="rotate(-90 200 200)"/>
-        <circle class="chrono-sweep" cx="200" cy="200" r="160" pathLength="1" transform="rotate(-90 200 200)"/>
-        <circle class="chrono-bezel" cx="200" cy="200" r="154"/>
-    </svg>`;
+    return '<svg class="recovery-ruler" viewBox="0 0 400 400" aria-hidden="true"><circle class="chrono-rail" cx="200" cy="200" r="165"/><circle class="chrono-sweep" cx="200" cy="200" r="165" pathLength="1" transform="rotate(-90 200 200)"/></svg>';
 }
 
 export function renderTimer(root,lang) {
@@ -251,7 +211,7 @@ export function renderTimer(root,lang) {
                 <img class="recovery-poster" src="./assets/cosmos/plate.webp" alt="" width="900" height="900" draggable="false">
                 <canvas aria-hidden="true"></canvas>
             </div>
-            ${outerOrbits()}
+
             ${timeScale()}
             <div class="recovery-wave" aria-hidden="true"></div>
             <div class="contact-ripple" aria-hidden="true"></div>
@@ -264,7 +224,7 @@ export function renderTimer(root,lang) {
           <div class="recovery-panel">
                 <fieldset class="recovery-presets" id="presets"><legend>${t.interval}</legend><div>${PRESETS.map(s=>'<button type="button" data-sec="'+s+'" aria-label="'+s+' '+t.seconds+'">'+s+'<span> s</span></button>').join('')}</div></fieldset>
                 <div class="recovery-actions">
-                    <button id="timerStart" type="button"><i class="ignition-orbits" aria-hidden="true"></i>${icon(play)}<span></span></button>
+                    <button id="timerStart" type="button">${icon(play)}<span></span></button>
                     <button id="timerPause" type="button">${icon(bars)}<span>${t.pause}</span></button>
                 </div>
                 <button id="timerReset" class="recovery-reset" type="button" aria-label="${t.reset}">${icon(rewind)}<span>${t.reset}</span></button>
@@ -277,7 +237,7 @@ export function renderTimer(root,lang) {
     const display = el('#timerDisplay'), status = el('#timerStatus');
     const start = el('#timerStart'), pause = el('#timerPause');
     const buttons = [...root.querySelectorAll('[data-sec]')];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionPreference;
     const digits = [...display.children];
     const ripple = el('.contact-ripple');
     const optics = el('.recovery-optics');
@@ -327,7 +287,7 @@ export function renderTimer(root,lang) {
  
         start.disabled = state.running;
         pause.disabled = !state.running;
-        start.querySelector('span').textContent = state.phase === 'paused' ? t.resume : state.phase === 'completed' ? t.restart : t.start;
+        start.querySelector('span').textContent = state.running ? t.running : state.phase === 'paused' ? t.resume : state.phase === 'completed' ? t.restart : t.start;
         for (const button of buttons) button.setAttribute('aria-pressed',String(+button.dataset.sec === state.duration));
         renderer?.impulse(event);
         renderer?.update(state);

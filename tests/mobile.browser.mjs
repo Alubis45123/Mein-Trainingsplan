@@ -36,7 +36,7 @@ test('Mobile Navigation, Layout und Sprachwechsel in sieben Viewports', {timeout
         assert.deepEqual(metrics.escaped,[],JSON.stringify({view,width,metrics}));
         assert.ok(!metrics.narrow);
         assert.equal(metrics.lang,lang);
-        assert.ok(Math.abs(metrics.bottom-metrics.h)<=1);
+        assert.ok(Math.abs(metrics.bottom+12-metrics.h)<=1);
         assert.equal(await page.locator('.dock [aria-current="page"]').getAttribute('data-route'),view);
       }
     }

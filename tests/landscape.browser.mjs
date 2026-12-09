@@ -21,7 +21,8 @@ test('Saving or replacing a measurement keeps the established series and animate
     }).observe(path.parentNode,{childList:true,subtree:true,attributes:true,attributeFilter:['d']});
   });
   const old=await line.getAttribute('d');
-  assert.match(await page.locator('.ms-range').innerText(),/75,0 kg\s+76,0 kg/);
+  assert.equal(await page.locator('.ms-terrain,.ms-range').count(),0);
+  assert.ok(await page.locator('.ms-axis-weight').count()>=2);
   const input=page.locator('#weightInput');
   for(const [text,rounded] of [['75,7','75,7'],['76,4','76,4']]){
     await input.fill(text);
@@ -32,7 +33,8 @@ test('Saving or replacing a measurement keeps the established series and animate
     assert.ok(await page.locator('.ms-update-path').getAttribute('d'));
     await page.waitForFunction(()=>document.querySelector('.ms-update-path').getAnimations().length===0);
   }
-  assert.match(await page.locator('.ms-range').innerText(),/75,0 kg\s+76,4 kg/);
+  assert.equal(await page.locator('.ms-terrain,.ms-range').count(),0);
+  assert.ok(await page.locator('.ms-axis-weight').count()>=2);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('[data-language=en]').click();
   assert.match(await page.locator('.ms-axis-date').first().textContent(),/26 Mar/);

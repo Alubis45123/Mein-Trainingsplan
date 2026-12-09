@@ -112,9 +112,111 @@ test('Update der installierten Original-PWA, anschließend Kaltstart und Navigat
   assert.deepEqual(inventory.icons,[['192x192',192,192],['512x512',512,512]]);
   assert.ok(inventory.valid.every(Boolean));
   assert.ok(inventory.urls.every(url=>url.startsWith(server.url)));
-  assert.ok(inventory.urls.some(url=>url.endsWith('um-instrument.ttf')));
+  assert.ok(inventory.urls.some(url=>url.endsWith('manrope-latin.woff2')));
   assert.ok(inventory.urls.some(url=>url.endsWith('/atlas/mesh.gz')));
   assert.ok(inventory.urls.some(url=>url.endsWith('/atlas/3-back-wide.webp')));
+  assert.ok(inventory.urls.some(url=>url.endsWith('/src/audio.js')));
+  assert.ok(!inventory.urls.some(url=>url.endsWith('.mp3')));
+  assert.ok(inventory.urls.some(url=>url.endsWith('veil.webp')));
   assert.deepEqual(faults,[]);
   console.log(inventory.urls.length + ' offline resources verified below ' + new URL(server.url).pathname);
+});
+
+
+test('Published portfolio upgrade retains all three records and synthesizes audio offline',{timeout:120000},async t=>{
+  let old=true;
+  // Read the published runtime in one binary-safe batch, including the old worker's assets.
+  const names=execFileSync('git',['ls-tree','-r','--name-only','c60169d','--','src','assets','index.html','sw.js','manifest.webmanifest','icon.svg'],{cwd:project,encoding:'utf8'}).trim().split(/\r?\n/);
+  const objects=execFileSync('git',['cat-file','--batch'],{cwd:project,maxBuffer:32*1024*1024,
+    input:names.map(name=>'c60169d:'+name+'\n').join('')});
+  let offset=0;
+  const published=new Map();
+  for(const name of names){
+    const end=objects.indexOf(10,offset);
+    const size=Number(objects.toString('utf8',offset,end).split(' ').at(-1));
+    assert.ok(Number.isSafeInteger(size));
+    published.set(name,objects.subarray(end+1,end+1+size));
+    offset=end+size+2;
+  }
+  const server=await serveProject({override:name=>old?published.get(name):null});
+  t.after(()=>server.close());
+  const browser=await launchBrowser();t.after(()=>browser.close());
+  const context=await browser.newContext();
+  const monitor=await context.newPage();await monitor.goto(new URL('/qa-observer',server.url).href);
+  const page=await context.newPage();await page.goto(server.url);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:60000});
+  const records={'gym-language-v1':'en','gym-gewicht-v1':'[{"d":"2026-04-10","w":78.2}]',
+    'gym-timer-v1':'{"duration":90,"remaining":27,"end":0,"running":false}'};
+  await page.evaluate(values=>Object.entries(values).forEach(([k,v])=>localStorage.setItem(k,v)),records);
+  old=false;
+  await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
+  await page.evaluate(async()=>{
+    const registration=await navigator.serviceWorker.ready;
+    const worker=registration.installing || registration.waiting;
+    if(!worker)throw Error('Update missing');
+    await new Promise((resolve,reject)=>{
+      const check=()=>{
+        if(worker.state==='installed')resolve();
+        if(worker.state==='redundant')reject(Error('Update installation failed'));
+      };
+      worker.addEventListener('statechange',check);
+      check();
+    });
+  });
+  await monitor.evaluate(async url=>{
+    const registration=await navigator.serviceWorker.getRegistration(url);
+    window.incoming=registration.waiting||registration.installing;
+    if(!window.incoming)throw Error('Expected the new portfolio worker to be waiting');
+  },server.url);
+  await page.close();
+  await monitor.waitForFunction(()=>window.incoming.state==='activated');
+  await context.setOffline(true);
+  const upgraded=await context.newPage();
+  await upgraded.addInitScript(()=>{
+    // Tap the real output after mixing to catch disconnected or muted graphs.
+    const connect=AudioNode.prototype.connect;
+    AudioNode.prototype.connect=function(target,...args){
+      if(target===this.context.destination){
+        window.meter=this.context.createAnalyser();
+        connect.call(this,window.meter);
+      }
+      return connect.call(this,target,...args);
+    };
+    const start=AudioBufferSourceNode.prototype.start;window.played=[];
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.loop){
+        const samples=this.buffer.getChannelData(0);
+        let peak=0,maxStep=0;
+        for(let i=0;i<samples.length;i++){
+          peak=Math.max(peak,Math.abs(samples[i]));
+          if(i)maxStep=Math.max(maxStep,Math.abs(samples[i]-samples[i-1]));
+        }
+        window.played.push({peak,maxStep,seam:Math.abs(samples[0]-samples.at(-1))});
+      }
+      return start.apply(this,args);
+    };
+  });
+  const response=await upgraded.goto(server.url+'#timer');
+  assert.ok(response.fromServiceWorker());
+  assert.ok((await response.text()).includes('id="open-settings"'),JSON.stringify(await upgraded.evaluate(()=>caches.keys())));
+  assert.deepEqual(await upgraded.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(records)),records);
+  assert.equal(await upgraded.locator('#timerDisplay').textContent(),'00:27');
+  await upgraded.locator('#open-settings').click();
+  await upgraded.locator('[name=sound]').check();
+  await upgraded.waitForFunction(()=>window.played.length===2);
+  await upgraded.waitForFunction(()=>{
+    if(!window.meter)return false;
+    const samples=new Float32Array(meter.fftSize);
+    meter.getFloatTimeDomainData(samples);
+    const peak=Math.max(...samples.map(Math.abs));
+    return peak>.001 && peak<1;
+  });
+  await upgraded.locator('[data-preview=galaxy]').click();
+  await upgraded.waitForFunction(()=>window.played.length===3);
+  await upgraded.locator('[data-preview=space]').click();
+  await upgraded.waitForFunction(()=>window.played.length===4);
+  for(const {peak,maxStep,seam} of await upgraded.evaluate(()=>window.played)){
+    assert.ok(peak>.01 && peak<.15,'Expected a non-silent loop with headroom');
+    assert.ok(seam<=maxStep+1e-6,'Loop boundary exceeds the largest internal sample step');
+  }
 });

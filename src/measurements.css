@@ -1,133 +1,50 @@
-.ms-view { max-width: 930px; margin-inline: auto; --ms-dim: #c1ccdc; }
-.ms-view :where(h1,h2,p,dl,dd,figure,ul) { margin: 0; }
-.ms-kicker { margin-bottom: 5px !important; }
-.ms-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
-.ms-view button { color: var(--ink); touch-action: manipulation; }
-.ms-view button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.ms-link-action,.ms-save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; min-width: 45px; padding: 8px 13px;
-  border: 1px solid #aebaca83; border-radius: 999px; background: linear-gradient(165deg,#172231,#05070c 65%); box-shadow: inset 0 1px #bbe0ff55; font-size: 13px; font-weight: 600; }
-.ms-link-action:active,.ms-save:active,.ms-step button:active,.ms-delete:active { transform: translateY(2px); }
-.ms-optics { position: relative; display: grid; place-items: center; min-height: clamp(245px,34svh,390px); isolation: isolate; margin: -4px 0 -7px; }
-.ms-orbit { position: absolute; width: min(105%,520px); height: 100%; inset-inline: 50% auto; transform: translateX(-50%); }
-.ms-needle { filter: drop-shadow(0 0 11px #ffae5d); }
-.ms-main-stat { position: relative; min-width: 0; text-align: center; padding: 5px 16px; }
-.ms-main-stat::before { content: ''; position: absolute; z-index: -1; inset: -18% -16%; background: radial-gradient(ellipse,#020306d9 35%,transparent 70%); }
-.ms-main-stat dt,.ms-stat dt,.ms-form label,.ms-guidelines dt { font-size: 13px; color: var(--ms-dim); }
-.ms-main-stat dd,.ms-stat dd,.ms-guidelines dd,.ms-input input { font: 400 clamp(24px,6.8vw,42px)/1.16 var(--digits); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; white-space: nowrap; }
-.ms-main-stat dd { color: #fafaff; font-size: clamp(50px,14vw,94px); text-shadow: 0 1px 0 #536e88,0 3px 20px #8aa8d36e; }
-.ms-main-stat dd .ms-unit { display: block; margin-top: 5px; }
-.ms-stat dd { margin-top: 4px; }
-.ms-stat dd[data-stat="last"] { font: 600 clamp(13px,3.8vw,21px)/1.32 var(--sans); white-space: normal; }
-.ms-unit { font: 500 .38em/1 var(--sans); color: var(--ms-dim); }
-.ms-stat .ms-unit,.ms-guidelines .ms-unit { font-size: .55em; }
-.ms-meta,.ms-weight-meta { display: grid; grid-template-columns: 1.2fr .8fr 1.1fr; gap: 8px; padding: 11px 0 10px;
-  border-block: 1px solid #809ab55d; background: linear-gradient(90deg,transparent,#0b1425b0,transparent); }
-.ms-meta > div + div,.ms-weight-meta > div + div { border-left: 1px solid #849dbd4a; padding-left: 9px; }
-.ms-meta dt { line-height: 1.15; min-height: 2.3em; font-size: 11px; }
-.ms-land { margin: 18px 0 0; position: relative; isolation: isolate; }
-.ms-land-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:10px 11px 6px;
-  border:1px solid #879bac64; border-bottom:0; border-radius:12px 12px 0 0;
-  background:linear-gradient(180deg,#121a25dd,#05080ee0); box-shadow:inset 0 1px #e6f4ff20; }
-.ms-land-head h2,.ms-bottom h2 { font: 400 clamp(12px,3.55vw,17px)/1.4 var(--display); }
-.ms-legend { color: var(--muted); font-size: 12px; }
-.ms-field { position: relative; isolation: isolate; background: radial-gradient(ellipse at 63% 86%,#35588561,transparent 71%); }
-.ms-field::before { content:''; position:absolute; inset:24% 0 0; z-index:-1; pointer-events:none; opacity:.42;
-  background:url('../assets/cosmos/horizon.webp') center 32% / 96% auto no-repeat; mix-blend-mode:screen;
-  mask-image: radial-gradient(ellipse,#000 20%,transparent 73%); }
-.ms-chart { width: 100%; height: clamp(165px,24vw,260px); display: block; overflow: hidden; }
-.ms-chart text { fill: #ccd9e9; font: 11px var(--sans); }
-.ms-chart-empty { position: absolute; inset: 4% 0 13%; display: grid; justify-items: center; align-content: center; gap: 5px; 
-  text-align: center; background: radial-gradient(ellipse,#08111eea 21%,#08111e8b 50%,transparent 73%); }
-.ms-chart-empty strong { font-weight: 600; }
-.ms-chart-empty > span:last-child,.ms-local,.ms-feedback,.ms-empty-log { color: var(--ms-dim); font-size: 13px; line-height: 1.5; }
-.ms-view [hidden] { display: none; }
-.ms-land.has-data .ms-chart { cursor: crosshair; touch-action: pan-y pinch-zoom; }
-.ms-path,.ms-aura,.ms-guide,.ms-target-cross { fill: none; }
-.ms-path { stroke: #ffce90; stroke-width: 1.55; stroke-linejoin: round; }
-.ms-aura { stroke: #f58637; stroke-width: 5; opacity: .47; filter: blur(2px); }
-.ms-guide { stroke: #ffd1a0; stroke-width: .8; stroke-dasharray: 2 2; }
-.ms-marks,.ms-marker-core { fill: #fff3d4; filter: drop-shadow(0 0 3px #f89b42); }
-.ms-marker-halo,.ms-target-cross { stroke: #fdc998; stroke-width: .9; fill: none; transform-origin: center; }
-.ms-inspect { display: flex; justify-content: space-between; align-items: center; gap: 5px; border-bottom: 1px solid #627e9c70; }
-.ms-selection { color: #ffe4c3; font-size: 12px; font-variant-numeric: tabular-nums; }
-.ms-step { display: flex; }
-.ms-step button,.ms-delete { min-width: 44px; min-height: 44px; background: transparent; border: 0; font-size: 24px; }
-.ms-step button:disabled { color: #818d9f; }
-.ms-marks { pointer-events: none; }
-.ms-aperture { position: relative; display: grid; place-content: center; justify-items: center; isolation: isolate; height: clamp(175px,25svh,265px); margin: 0 auto -6px; width: min(100%,520px); text-align: center; }
-.ms-aperture label, .ms-entry-line { text-shadow: 0 0 8px #000; }
-.ms-entry-line { background: radial-gradient(ellipse,#05080ee6 34%,#05080e8a 63%,transparent 75%); }
-.ms-input { display: grid; justify-items: center; gap: 2px; color: var(--ink); }
-.ms-input input { border: 0; border-bottom: 1px solid #b9c9e089; background: transparent; padding: 0 5px; text-align: center;
-  font-size: clamp(42px,11vw,70px); width: 5.55ch; min-height: 51px; color: var(--ink); }
-.ms-input input::placeholder { color: #e9f1fb; font: 400 clamp(17px,5vw,25px)/1 var(--sans); }
-.ms-input input[aria-invalid="true"] { border-color: #ff9a79; }
-.ms-input span { font-size: 12px; text-transform: uppercase; }
-.ms-save { display: flex; margin: 1px auto 8px; color: #ffe8c8 !important; border-color: #ecb780; min-width: 147px; box-shadow: inset 0 1px #ffdfab80,0 1px 13px #d8844460; }
-.ms-scale { position: relative; height: 8px; margin: 9px 8% 0; border-top: 1px solid #8291a2; background: repeating-linear-gradient(90deg,#677b92 0 1px, transparent 1px 3%); }
-.ms-scale:not(.has-range) { background: none; border-color: transparent; }
-.ms-scale-marker { position: absolute; height: 13px; width: 2px; top: -4px; margin-left: -1px; background: var(--amber); }
-.ms-save-wave { position: absolute; opacity: 0; height: 16px; border: 2px solid #fff4d3; border-radius: 50%; box-shadow: 0 0 15px #f7a452; inset: -5px 0 auto; pointer-events: none; }
-.ms-range { display: flex; justify-content: space-between; color: var(--ms-dim); font: 11px/1.3 var(--sans); margin: 2px 8% 0; }
-.ms-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path: inset(50%); white-space:nowrap; }
-.ms-local,.ms-feedback { text-align: center; margin: 5px 0; }
-.ms-error { color: #ffbca4; }
-.ms-weight-meta { grid-template-columns: 1fr 1fr; margin-top: 9px; }
-.ms-weight-meta dd { font-size: clamp(20px,5.8vw,34px); }
-.ms-bottom { display: grid; gap: 21px; margin-top: 13px; }
-.ms-log { grid-row: 1; }
-.ms-history { list-style: none; padding: 0; margin-top: 6px!important; display: grid; gap: 5px; }
-.ms-history li { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) max-content 44px; gap: 6px; padding-left: 11px; 
-  background: linear-gradient(160deg,#192636be,#06090d); border: 1px solid #879db456; border-radius: 10px; font-size: 13px; }
-.ms-guidelines dl { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.ms-guidelines dd { margin-top: 4px; font-size: 23px; }
-.ms-guidelines small { color: var(--muted); font-size: 12px; }
-@media (max-width: 580px) {
-  .ms-optics { min-height: clamp(212px,29svh,273px); }
-  .ms-link-action span { display: none; }
-  .ms-weight .ms-aperture { height: clamp(155px,21svh,195px); margin-bottom: -2px; }
-  .ms-weight .ms-scale { margin-top: 5px; }
-  .ms-weight .ms-local { font-size: 11px; }
-  .ms-weight .ms-weight-meta { padding-block: 6px; margin-top: 6px; }
-  .ms-weight .ms-land { margin-top: 13px; }
-  .ms-weight .ms-chart { height: 144px; }
-  .ms-weight .ms-bottom { margin-top: 10px; }
-}
-@media (min-width: 780px) {
-  .ms-bottom { grid-template-columns: 1fr 1fr; } .ms-log { grid-row: auto; }
-  .ms-panel,.ms-console { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: center; gap: 31px; }
-  .ms-meta,.ms-weight-meta { margin: 0; }
-  .ms-land { margin-top: 11px; }
-}
-/* The lens wraps behind the readout. Its forward traces are lit by a moving aperture. */
-.ms-oculus { position:absolute; z-index:-1; pointer-events:none; inset:50% auto auto 50%; width:min(87%,440px); aspect-ratio:1.55;
-  transform:translate(-50%,-50%); border-radius:50%;
-  background: radial-gradient(ellipse at 48% 49%,#020407 27%,#06090dd9 49%,transparent 72%),
-    url('../assets/cosmos/horizon.webp') 54% 26% / 111% auto no-repeat; 
-  -webkit-mask-image:radial-gradient(ellipse,black 44%,#000b 57%,transparent 72%); mask-image:radial-gradient(ellipse,black 44%,#000b 57%,transparent 72%); }
-.ms-aperture .ms-oculus { width:95%; opacity:.59; }
-.mass-lens { position:absolute; z-index:-1; inset:0; height:100%; width:100%; pointer-events:none; overflow:visible; }
-.mass-lane,.mass-lens-track,.mass-lens-glint,.mass-calibration { fill:none; }
-.mass-lane { stroke:#98b3db; stroke-width:.59; }
-.mass-lane.far { opacity:.42; stroke-dasharray:1.5 2.4; }
-.mass-lane.near { opacity:.72; }
-.mass-lane.lane-0 { stroke:#ffce93; stroke-width:1; }
-.mass-lens-track { stroke:#9ca8b6; stroke-width:.45; opacity:.34; }
-.mass-lens-glint { stroke:#ffdea6; stroke-dasharray:.052 .948; stroke-dashoffset:.15; stroke-linecap:round;
-  stroke-width:2.4; filter:drop-shadow(0 0 3px #f59238) drop-shadow(0 0 8px #f09752); }
-.mass-calibration { stroke:#cfe4fd; opacity:.6; stroke-width:.64; stroke-dasharray:1 5; }
-.ms-main-stat { padding-inline:23px; }
-.ms-main-stat::before { background:radial-gradient(ellipse,#020306d9 33%,#03050730 63%,transparent 72%); }
-.ms-main-stat dd { line-height:1.02; letter-spacing:-.02em; }
-.ms-optics { margin-block:-8px -15px; }
-.ms-meta,.ms-weight-meta { border-color:#90a4bd45; background:linear-gradient(105deg,#0c131dc7,#111b29ad 51%,#06090da0); }
-.ms-stat { padding-inline-start:6px; }
-.ms-meta dt { min-height:2em; }
-.ms-save { border-radius:7px; background:linear-gradient(166deg,#483020,#131012 48%,#23160f); }
-.ms-save-wave { left:12%; right:12%; transform-origin:center; }
-.ms-history time { display:flex; align-items:center; gap:8px; }
-.ms-history time svg { width:16px; height:16px; fill:none; stroke:#d4dfeb; stroke-width:1.6; }
-@media (prefers-reduced-motion:no-preference) {
-  .ms-optics .mass-lens-glint { animation: calibrate-orbit 1.6s cubic-bezier(.17,.61,.23,1) both; }
-  @keyframes calibrate-orbit { from { stroke-dashoffset:.74; } }
+.ms-view{max-width:680px;margin:auto}
+.ms-heading-row,.ms-land-head,.ms-inspect,.ms-history li,.ms-history time{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ms-link-action,.ms-save{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;min-width:48px;border-radius:24px;background:#d8e5ff1a;border:1px solid var(--line);font-weight:650}
+.ms-link-action{padding:0 16px}
+.ms-view button svg,.ms-history svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#galaxy{display:block;width:calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter)) -8px;height:clamp(174px,26svh,290px);touch-action:pan-y pinch-zoom}
+.ms-main-stat{text-align:center}
+.ms-main-stat dd{font-size:clamp(48px,15vw,75px);line-height:1.1;letter-spacing:-.055em;font-weight:550}
+.ms-unit{font-size:.43em;letter-spacing:0;color:#cbdaf4;font-weight:500}
+.ms-view dt,.ms-legend,.ms-local,.ms-guidelines small,.ms-empty-log{color:var(--muted);font-size:13px}
+.ms-meta,.ms-weight-meta,.ms-guidelines dl{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:12px;margin-top:22px}
+.ms-meta dt{min-height:2.8em}
+.ms-meta dd,.ms-weight-meta dd,.ms-guidelines dd{font-size:clamp(18px,5vw,24px);font-weight:650;letter-spacing:-.025em}
+.ms-meta [data-stat=last]{font-size:clamp(14px,3.9vw,19px);padding-top:3px}
+.ms-weight-meta,.ms-guidelines dl{grid-template-columns:1fr 1fr}
+.ms-form,.ms-land{background:var(--glass);border:1px solid var(--line);border-radius:25px;padding:18px;margin-top:22px;box-shadow:inset 0 1px #fff1;backdrop-filter:blur(16px)}
+.ms-form label{font-weight:650}
+.ms-input{display:flex;align-items:center;margin:12px 0 15px;padding:0 19px;gap:8px;border-radius:17px;background:#050b20aa;border:1px solid #adbfec70}
+.ms-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #7fbfff24}
+.ms-input input{min-width:0;width:100%;padding:12px 0;background:none;border:0;outline:none;font-size:32px;font-weight:550;letter-spacing:-.025em}
+.ms-input input::placeholder{color:#99abc9;font-size:25px}
+.ms-input span{font-size:22px;color:var(--muted)}
+.ms-save,.recovery #timerStart{background:linear-gradient(120deg,#d6e8ff,#b7c4ff);color:#101c39;font-weight:750}
+.ms-save{width:100%;position:relative}
+.ms-save-wave{position:absolute;inset:0;border-radius:inherit;border:2px solid #cdeaff;opacity:0;pointer-events:none}
+.ms-local,.ms-feedback{margin-top:10px;text-align:center}
+.ms-feedback:empty{display:none}
+.ms-feedback{color:#c3ddff}
+.ms-error{color:#ffbfa7}
+.ms-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ms-bottom{display:grid;gap:26px;margin-top:25px}
+.ms-log{grid-row:1}
+.ms-history{list-style:none;padding:0;margin:8px 0 0}
+.ms-history li{border-bottom:1px solid var(--line);min-height:55px}
+.ms-history time{font-size:14px}
+.ms-history strong{margin-left:auto}
+.ms-delete,.ms-step button{min-width:44px;min-height:44px}
+.ms-guidelines dl{margin-top:12px}
+@media(max-width:540px){.ms-link-action span{display:none}.ms-link-action{padding:0}.ms-land{padding:15px 13px}.ms-meta dt{font-size:12px}}
+
+
+@media(max-width:600px){
+  .ms-dashboard .ms-land{margin-top:14px}
+  .ms-dashboard .ms-meta{margin-top:13px}
+  .ms-dashboard .ms-chart{height:clamp(133px,17svh,165px)}
+  .ms-dashboard #galaxy{height:clamp(166px,23svh,235px)}
+  .ms-weight .ms-chart{height:clamp(144px,19svh,185px)}
+  .ms-weight .ms-form{margin-top:16px}
+  .ms-weight-meta{margin-top:15px}
 }

@@ -18,3 +18,9 @@ browser-profile*/
 *.pfx
 .DS_Store
 Thumbs.db
+
+
+# Local listening material pending redistribution clearance.
+/assets/audio/
+/docs/living/*.mp3
+/docs/living/*.webm

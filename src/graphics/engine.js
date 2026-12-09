@@ -1,3 +1,4 @@
+import {motionPreference,drift,changes,prefs} from '../preferences.js';
 // The camera transfer is baked once. This pass only shades the moving disk.
 const vertexSource = `#version 300 es
 void main() {
@@ -82,7 +83,7 @@ const levels = [
 
 export function mountCosmos(stage, readClock) {
     const canvas = stage.querySelector('canvas');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionPreference;
     const events = new AbortController();
     const options = {signal:events.signal};
     let gl = null, pipeline = null, inflight = false, disposed = false, failed = false;
@@ -179,15 +180,16 @@ export function mountCosmos(stage, readClock) {
     function step(now) {
         frame = 0;
         if (!allowed() || !pipeline) { stop(); return; }
-        if (!current.running && !transient(now)) { draw(now); stop(); return; }
+        if (!drift() && !transient(now)) { draw(now); stop(); return; }
         if (previousRAF) {
             sampleMs += Math.min(160,now-previousRAF);
             sampleCount++;
             downgradeOrUpgrade(now);
         }
         previousRAF = now;
-        if (!previousDraw || now-previousDraw >= levels[level].gap) {
-            if (previousDraw && current.running) elapsed += Math.min(.13,(now-previousDraw)/1000);
+        const gap=current.running || transient(now)?levels[level].gap:Math.max(32,levels[level].gap);
+        if (!previousDraw || now-previousDraw >= gap) {
+            if (previousDraw && drift()) elapsed += Math.min(.13,(now-previousDraw)/1000)*(current.running?1:.54)*prefs.intensity/70;
             previousDraw = now;
             draw(now);
         }
@@ -200,7 +202,7 @@ export function mountCosmos(stage, readClock) {
             return;
         }
         if (!pipeline) {void prepare(); return;}
-        if (!current.running && !transient(performance.now())) {
+        if (!drift() && !transient(performance.now())) {
             stop();
             if (force) draw();
         } else if (!frame) {
@@ -261,7 +263,7 @@ export function mountCosmos(stage, readClock) {
         touchArea.addEventListener(event,event=>{if(event.pointerId===pointerId) pointerId=null;},options);
     }
     document.addEventListener('visibilitychange', () => sync(true), options);
-    reduced.addEventListener('change', () => sync(true), options);
+    changes.addEventListener('change', () => sync(true), options);
     const sizing = new ResizeObserver(resize);
     sizing.observe(stage);
     const intersection = new IntersectionObserver(([entry]) => {

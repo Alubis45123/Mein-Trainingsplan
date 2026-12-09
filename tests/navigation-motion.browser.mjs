@@ -15,7 +15,7 @@ test('Rapid dock activation leaves only the last route and one synchronized tran
     }
     const root=document.querySelector('#view');
     const durations=[root,document.querySelector('.star-field'),document.querySelector('.planet-limb'),
-      document.querySelector('.warp-light')].map(node=>node.getAnimations().map(anim=>anim.effect.getTiming().duration));
+      document.querySelector('.warp-light')].map(node=>node.getAnimations().filter(anim=>!(anim instanceof CSSTransition)).map(anim=>anim.effect.getTiming().duration));
     return {scene:root.dataset.view,selection:document.querySelector('.dock [aria-current]').dataset.route,
       duration:durations,orphanContexts:document.querySelectorAll('.anatomy-canvas, .recovery-field canvas').length};
   });

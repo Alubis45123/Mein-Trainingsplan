@@ -1,3 +1,4 @@
+import {motionPreference,feedback} from './preferences.js';
 import { plans, regions } from './plan.js';
 import { atlasImage } from './anatomy.js';
 
@@ -12,21 +13,13 @@ const labels = {
     restText:'Today is a rest day.', dayOff:'Rest day · Recovery and regeneration.', plan:'Week overview', scanner:'Muscle map',
     timer:'Open rest timer', full:'Full body'}
 };
-const ring=`<svg class="scan-instrument" viewBox="0 0 400 450" fill="none" aria-hidden="true">
-  <ellipse cx="198" cy="216" rx="162" ry="78" transform="rotate(-26 198 216)" stroke="#799abd" stroke-opacity=".44"/>
-  <ellipse cx="213" cy="251" rx="136" ry="151" transform="rotate(18 213 251)" stroke="#bce0f9" stroke-opacity=".27" stroke-dasharray="1 7"/>
-  <path d="M37 307C-5 225 228 82 360 142M38 323C137 340 353 257 366 179" stroke="#f4b574" stroke-opacity=".42"/>
-  <path d="M339 86h18v234h-18M75 321H56v-19M66 79H52v24" stroke="#b8d7f0" stroke-opacity=".73"/>
-  <path d="M339 106h11m0 12h-4m4 12h-4m0 13h4m-11 13h11m0 13h-4m4 13h-4m0 13h4m-11 13h11m0 13h-4m4 13h-4m0 13h4m-11 13h11m0 13h-4m4 13h-4m0 13h4" stroke="#adcce7" stroke-opacity=".72"/>
-  <path d="M45 221h20l17-17M57 273h30l20-12" stroke="#ffe0ab" stroke-opacity=".63"/>
-  <circle cx="82" cy="204" r="2" fill="#ffdeb4"/><circle cx="107" cy="261" r="2" fill="#ffdeb4"/>
-</svg>`;
+
 
 export function renderTraining(root,lang) {
   const days=plans[lang], t=labels[lang], now=new Date(), today=weekday(now);
   if(lastDate!==now.toDateString()) { chosen=today;lastDate=now.toDateString(); }
   let side=chosen===1?'back':'front', scene, disposed=false, wide=false;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=motionPreference;
   const names=lang==='de'?['Mo','Di','Mi','Do','Fr','Sa','So']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const list=day=>day.g.map(([name,detail])=>'<div><dt>'+name+'</dt><dd>'+detail+'</dd></div>').join('');
   const week=days.map((day,index)=>`<button type="button" class="world-day" data-day="${index}" aria-label="${day.d}, ${day.t}${today===index?', '+t.today:''}" ${today===index?'aria-current="date"':''}>
@@ -37,7 +30,7 @@ export function renderTraining(root,lang) {
       <figure class="scanner" aria-label="${t.scanner}">
         <div class="scanner-field" aria-hidden="true" data-atlas="poster">
           <div class="scan-stars"></div>
-          ${ring}
+          <div class="scan-instrument"></div>
           <img class="anatomy-poster" src="${atlasImage(chosen,side)}" width="580" height="648" alt="" draggable="false">
           <canvas class="anatomy-canvas"></canvas>
           <div class="scan-foreground"></div>
@@ -91,11 +84,14 @@ export function renderTraining(root,lang) {
       }).catch(()=>{});
     }
     for(const button of sides) button.setAttribute('aria-pressed',String(button.dataset.anatomy===side));
+    if(animate)feedback("scan");
     scene?.change(animate);
     scan(animate);
   }
   function select(index,animate) {
     chosen=index;
+    document.documentElement.style.setProperty("--day-hue",String(index*13)+"deg");
+    if(animate)feedback("planet",index);
     framing.hidden=index>=4 || index===2;
     framing.setAttribute('aria-pressed',String(wide));
     const day=days[index];
@@ -110,7 +106,7 @@ export function renderTraining(root,lang) {
     selectedWorld?.cancel();
     detailMotion.forEach(animation=>animation.cancel());
     if(!animate||motion.matches) return;
-    const planet=selectorButtons[index].querySelector('img');
+    const planet=selectorButtons[index].querySelector('.world');
     selectedWorld=planet.animate([
       {transform:'perspective(120px) rotateY(-49deg) scale(.88)',filter:'brightness(.52)'},
       {transform:'perspective(120px) rotateY(17deg) scale(1.16)',filter:'brightness(1.4)',offset:.54},

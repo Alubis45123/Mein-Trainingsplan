@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const archived = new Set([
   'assets/anatomy/relief-front.webp','assets/anatomy/relief-back.webp',
-  'assets/fonts/manrope-latin.woff2','src/measurements/limb.webp'
+  'assets/fonts/um-instrument.ttf','assets/fonts/Michroma.woff2','assets/fonts/SpaceGrotesk.woff2','src/measurements/limb.webp'
 ]);
 
 async function inventory(dir) {
@@ -13,6 +13,7 @@ async function inventory(dir) {
   const files = [];
   for (const entry of entries) {
     const path = dir + '/' + entry.name;
+    if (path === 'assets/audio') continue; // Private recordings never belong in the public cache.
     if (entry.isDirectory()) files.push(...await inventory(path));
     else if (/\.(?:js|mjs|css|svg|png|jpe?g|webp|avif|woff2?|ttf|json|glsl|vert|frag|gz)$/i.test(path) && !archived.has(path)) files.push(path);
   }

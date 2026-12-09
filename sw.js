@@ -1,7 +1,7 @@
 // The generated block is refreshed with node tools/update-offline.mjs.
 const PREFIX = 'uebermensch:' + self.registration.scope + ':';
 // BEGIN PRECACHE
-const VERSION = "e4ad957016df9068";
+const VERSION = "c8b43881a02fae41";
 const FILES = [
   "./assets/anatomy/atlas/0-back-wide.webp",
   "./assets/anatomy/atlas/0-back.webp",

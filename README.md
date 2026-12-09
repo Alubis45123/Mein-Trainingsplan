@@ -2,9 +2,15 @@
 
 Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeigt die Muskelgruppen des Tagesplans. Ein Satzpausentimer und ein lokaler Gewichtsverlauf ergänzen den Wochenplan.
 
-**[Live-Demo öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Video ansehen · 46 Sekunden, stumm](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/motion.webm) · [Technik und Tests](docs/living/README.md)
+**[Live-Demo öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Technik und Tests](docs/living/README.md)
 
-![Drei Ansichten von ÜBERMENSCH 3.0 auf hellem Hintergrund: Trainingsplan mit markierten Muskeln, Satzpausentimer und Dashboard mit Gewichtsverlauf](docs/portfolio/social-preview.png)
+## Videodemo
+
+In meiner Handyaufnahme zeige ich die interaktive Anatomie, den Gewichtsverlauf und den Satzpausentimer.
+
+**[Videodemo abspielen (42 Sekunden mit Ton)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)**
+
+[![Videodemo abspielen. Trainingsplan und Satzpausentimer in der mobilen App.](docs/living-preview/uebermensch-demo-cover.webp)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)
 
 ## App installieren
 
@@ -21,6 +27,8 @@ Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeig
 Anschließend lässt sich ÜBERMENSCH über das App-Symbol starten. Nach dem ersten vollständigen Laden und Einrichten des Offline-Caches funktioniert die App auch ohne Internet. Die Menübezeichnungen können je nach Browser und Version abweichen.
 
 ## App-Vorschau
+
+![Drei Ansichten von ÜBERMENSCH 3.0 auf hellem Hintergrund: Trainingsplan mit markierten Muskeln, Satzpausentimer und Dashboard mit Gewichtsverlauf](docs/portfolio/social-preview.png)
 
 [Training](docs/living/training.png) · [Dashboard](docs/living/dashboard.png) · [Satzpausentimer](docs/living/timer.png) · [Gewichtsverlauf](docs/living/weight.png) · [Ton und Bewegung](docs/living/settings.png)
 

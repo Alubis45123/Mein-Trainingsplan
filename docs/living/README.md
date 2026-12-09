@@ -12,9 +12,9 @@ Die öffentliche Version erzeugt ihre Umgebungsklänge und kurzen Rückmeldungen
 
 ## Ansichten und Aufnahme
 
-[Training](training.png) · [Dashboard](dashboard.png) · [Satzpause](timer.png) · [Gewicht](weight.png) · [Stummes Video](../living-preview/motion.webm)
+[Training](training.png) · [Dashboard](dashboard.png) · [Satzpause](timer.png) · [Gewicht](weight.png) · [Videodemo (42 Sekunden mit Ton)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)
 
-Die Bilder und das knapp 46 Sekunden lange Video stammen aus der lokalen Entwicklung von 3.0. Das [Aufnahmeskript](../../tools/living-preview.mjs) verwendet ein isoliertes Browserprofil mit Testgewichten, simuliert Neigung und stellt die Testuhr einmal vor, um das Ende der Satzpause zu zeigen. Für die Anatomiedarstellungen gelten die [Modellnachweise](../../assets/anatomy/atlas/ATTRIBUTION.md) und CC BY-SA 4.0.
+Die Videodemo ist eine Aufnahme direkt vom Smartphone. Die Screenshots stammen aus der lokalen Entwicklung von 3.0. Das [Aufnahmeskript für die Entwicklung](../../tools/living-preview.mjs) verwendet ein isoliertes Browserprofil mit Testgewichten, simuliert Neigung und stellt die Testuhr einmal vor, um das Ende der Satzpause zu zeigen. Für die Anatomiedarstellungen gelten die [Modellnachweise](../../assets/anatomy/atlas/ATTRIBUTION.md) und CC BY-SA 4.0.
 
 ## Prüfung der öffentlichen Fassung
 

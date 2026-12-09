@@ -21,7 +21,7 @@ Die Screenshots zeigen die echte App mit Beispieldaten. Beim ersten Start ist de
 | Bereich | Umsetzung |
 | --- | --- |
 | Oberfläche | HTML, CSS, JavaScript-Module und SVG. Die App ist für Mobilgeräte ausgelegt und auf Deutsch und Englisch verfügbar. |
-| Grafik und Klang | WebGL2 und GLSL für Planetenszene, Anatomie und animierten Timer. Web Audio erzeugt optionale Klänge im Browser. |
+| Grafik und Klang | Canvas 2D für Planetenszene und Sternenhintergrund. WebGL2 und GLSL für Anatomie und animierten Timer. Web Audio erzeugt optionale Klänge im Browser. |
 | Progressive Web App | Web App Manifest, Service Worker und Cache Storage. GitHub Pages liefert die App direkt aus dem Repository aus. |
 | Qualitätssicherung | Node.js-Test-Runner und Playwright mit Chromium und Microsoft Edge. |
 

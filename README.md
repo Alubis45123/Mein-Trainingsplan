@@ -1,4 +1,4 @@
-# ÜBERMENSCH 3.0 – Living Universe
+# ÜBERMENSCH – Living Universe
 
 Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeigt die Muskelgruppen des Tagesplans. Ein Satzpausentimer und ein lokaler Gewichtsverlauf ergänzen den Wochenplan.
 

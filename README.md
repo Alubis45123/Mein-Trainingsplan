@@ -1,53 +1,48 @@
-# ÜBERMENSCH
+# ÜBERMENSCH 3.0 – Living Universe
 
-Ich habe ÜBERMENSCH für mein eigenes Krafttraining entwickelt. Die App zeigt mir am Handy die Muskelgruppen für den jeweiligen Trainingstag, misst die Pause zwischen zwei Sätzen und hält meinen Gewichtsverlauf fest. Sie läuft auf Deutsch und Englisch und lässt sich als Progressive Web App (PWA) installieren.
+Beim Krafttraining möchte ich auf einen Blick sehen, welche Muskelgruppen heute anstehen und wie lange meine Satzpause noch dauert. Dafür habe ich meinen Wochenplan zu einer mobilen Web-App ausgebaut. Sie zeigt außerdem, wie sich mein Körpergewicht über die Zeit verändert.
 
-**[Öffentliche App ausprobieren](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Vorschau auf 3.0](#übermensch-30--living-universe) · [Technischer Bericht zur Live-Version](docs/FINAL.md)
+**[App direkt ausprobieren](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Video ansehen · 46 Sekunden, ohne Ton](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/motion.webm) · [Technik und Tests](docs/living/README.md)
 
-## ÜBERMENSCH 3.0 · Living Universe
+![Vier Ansichten der App mit markierten Muskelgruppen, Gewichtsverlauf, Pausentimer und Gewichtseingabe](docs/living-preview/ansichten.webp)
 
-**Entwicklungsstand vom 7. Dezember 2026.** Die Screenshots und das Video zeigen die lokal getestete Version 3.0. Der Link oben öffnet die aktuell veröffentlichte App.
+*Die Vorschau zeigt Beispieldaten. Beim ersten Start ist der Gewichtsverlauf leer.*
 
-![ÜBERMENSCH 3.0 mit Trainingsplan, Gewichtsverlauf, Satzpausentimer und Gewichtseingabe](docs/living-preview/ansichten.webp)
+## In einer Minute ausprobieren
 
-[46 Sekunden Motion-Demo ohne Ton](docs/living-preview/motion.webm) · [Screenshot der Ton- und Bewegungseinstellungen](docs/living-preview/einstellungen.webp)
+1. Im **Training** zwischen Montag und Mittwoch wechseln und die Rückansicht öffnen. Das Anatomiemodell markiert die Muskelgruppen des gewählten Tages. Der feste Wochenplan umfasst fünf Trainingstage und zwei Ruhetage.
+2. Im **Timer** eine Pause starten, zum Dashboard wechseln und zurückkehren. Der Countdown läuft weiter. Auch nach dem Neuladen berechnet die App die Restzeit aus der gespeicherten Zielzeit.
+3. Unter **Ton & Bewegung** die Animation reduzieren oder die optionalen Klänge ausprobieren. Die Perspektive reagiert auf Berührung und auf Wunsch auf die Neigung des Geräts. Der Countdown selbst bleibt stumm.
 
-- **Training.** Die sieben Wochentage lassen sich als Planeten auswählen. Ein interaktives 3D-Modell markiert die Muskelgruppen des gewählten Tages.
-- **Satzpause.** Ein prozeduraler WebGL2-Shader zeichnet die Akkretionsscheibe um das schwarze Loch. Der Countdown verwendet eine gespeicherte Zielzeit und kann nach einem Ansichtswechsel oder Neuladen weiterlaufen.
-- **Gewichtsverlauf.** Ein SVG-Diagramm bildet Kilogramm linear und Messzeitpunkte in echten Tagesabständen ab. Pro Kalendertag gibt es einen Gewichtseintrag.
-- **Neu in 3.0.** Planeten, Galaxie und schwarzes Loch bewegen sich auch ohne Eingabe. Berührung und optional die Geräteneigung steuern die Perspektive. Die Neutralposition lässt sich kalibrieren. Für Klang, Bewegung und reduzierte Animationen gibt es eigene Einstellungen.
+## Technische Entscheidungen
 
-Die Aufnahme entstand in einem Desktop-Browser mit mobiler Bildschirmgröße, simulierten Sensorereignissen und Testgewichten. Die Testuhr wurde für das Video einmal vorgestellt.
+Die App besteht aus HTML, CSS und JavaScript-Modulen. GitHub Pages liefert sie ohne Build-Schritt aus. Für die Nutzung sind weder ein Konto noch ein eigener Anwendungsserver erforderlich. Die Oberfläche ist auf Deutsch und Englisch verfügbar.
 
-## Technischer Aufbau
-
-HTML, CSS, JavaScript-Module, SVG, WebGL2 und GLSL. Die statische App läuft auf GitHub Pages ohne Build-Schritt. Gewichtsverlauf, Sprache und Timerzustand liegen lokal im jeweiligen Browserprofil. Nach dem ersten Laden stellt ein Service Worker die zwischengespeicherten Ressourcen für die Offline-Nutzung bereit.
-
-| Bereich | Einstieg in den Code der Live-Version |
+| Aufgabe | Umsetzung und Einstieg in den Code |
 | --- | --- |
-| Navigation und Ansichten | [App-Shell](src/app.js) |
-| Wochenplan und Anatomie | [Plan](src/plan.js) · [WebGL2-Rendering](src/graphics/anatomy-scene.js) |
-| Countdown und Grafik | [Timerzustand](src/timer.js) · [GLSL-Shader](src/graphics/accretion.frag) |
-| Gewichtsdaten und Diagramm | [Datenlogik](src/measurements/data.js) · [Diagramm](src/measurements/landscape.js) |
-| Installation und Offline-Betrieb | [PWA-Manifest](manifest.webmanifest) · [Service Worker](sw.js) |
+| Unregelmäßige Messungen darstellen | Das [Datenmodell](src/measurements/data.js) hält einen Wert pro lokalem Kalendertag. Das [SVG-Diagramm](src/measurements/landscape.js) zeigt die tatsächlichen Zeitabstände. So bleiben längere Messpausen sichtbar. |
+| Training auch ohne 3D-Grafik anzeigen | Die [Anatomieansicht](src/graphics/anatomy-scene.js) ordnet dem [Wochenplan](src/plan.js) Muskelregionen zu. Vorab gerenderte Ansichten stehen als Ersatz für WebGL2 bereit. |
+| Zeitmessung von der Darstellung trennen | Der [Timer](src/timer.js) verwaltet die Zeit. Ein [GLSL-Shader](src/graphics/accretion.frag) zeichnet die Akkretionsscheibe um das schwarze Loch. |
+| Bewegung und Klang steuern | Die [Szene](src/graphics/universe.js) verarbeitet Eingaben und die kalibrierbare Geräteneigung. [Web Audio](src/audio.js) erzeugt die Klänge im Browser. Ton und Neigung sind anfangs ausgeschaltet. |
+| Updates offline nutzbar machen | Der [Service Worker](sw.js) hält die App lokal vor. Ein [Browsertest](tests/pwa.browser.mjs) aktualisiert eine ältere Installation und prüft den Neustart ohne Netz. |
 
-## Qualitätssicherung für 3.0
+Ich habe das Projekt mit KI-Unterstützung bei Umsetzung, Grafik, Tests und Dokumentation weiterentwickelt. Die [Tests zum Trainingsplan](tests/training.test.mjs) vergleichen beide Sprachfassungen direkt mit der ursprünglichen Version im Git-Verlauf.
 
-| Prüfung | Lokales Ergebnis |
-| --- | --- |
-| Testsuite mit Node.js und Chromium | **29/29 bestanden** |
-| Zusätzliche Layout- und Offline-Tests in Microsoft Edge | **4/4 bestanden** |
-| Mobiles Layout | **56 Kombinationen je Browser** aus Ansichten, Sprachen und Bildschirmgrößen |
-| Offline-Betrieb | **72 Ressourcen** geprüft |
-| Bewegungssensoren | Simulierte Freigabe, Kalibrierung und Zeigersteuerung geprüft |
-| Versionswechsel | Gewichtseinträge, Sprache und Timerzustand im Testprofil erhalten |
-| Trainingsplan | Tage, Muskelgruppen und Übersetzungen mit dem Original abgeglichen |
+## Nutzung und Daten
 
-Die Tests liefen auf dem Desktop. Die Abnahme auf physischen Android- und iOS-Geräten steht aus. Dazu gehören die installierte PWA, Geräteneigung, Haptik und Klang am Smartphone.
+Die App lässt sich in unterstützten Browsern als Progressive Web App (PWA) installieren. Nach dem ersten vollständigen Laden und der Einrichtung des Offline-Speichers funktioniert sie auch ohne Netz. Für ein Update alle offenen App-Fenster und Tabs schließen und die App erneut öffnen.
+
+Gewichte, Sprache, Timer und Einstellungen bleiben im jeweiligen Browserprofil. Es gibt keine Synchronisierung zwischen Geräten. Wer die Websitedaten löscht, kann den Gewichtsverlauf verlieren.
+
+## Qualitätssicherung
+
+Für die öffentliche Fassung bestanden **29 von 29 Tests** mit Node.js und Chromium sowie **4 von 4 ergänzenden Tests** in Microsoft Edge. Die Layoutprüfung umfasst je Browser sieben Bildschirmgrößen, vier Ansichten und zwei Sprachen. Die Tests liefen auf dem Desktop mit simulierten Sensorereignissen. Die Prüfung auf physischen Android-Geräten und iPhones steht noch aus.
+
+[Prüfumfang, Grenzen und Befehle zum Nachtesten](docs/living/README.md)
 
 ## Lokal starten
 
-Den veröffentlichten Quellcode klonen und über HTTP bereitstellen. Unter Windows startet alternativ [Start-UEBERMENSCH.cmd](Start-UEBERMENSCH.cmd) den lokalen Server.
+Mit Git und Python 3 lässt sich die App direkt aus dem Repository starten.
 
 ```sh
 git clone https://github.com/Alubis45123/Mein-Trainingsplan.git
@@ -55,8 +50,8 @@ cd Mein-Trainingsplan
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Auf demselben Rechner anschließend `http://127.0.0.1:8765/` im Browser öffnen.
+Dann [die lokale App öffnen](http://127.0.0.1:8765/). Unter Windows kann auch [Start-UEBERMENSCH.cmd](Start-UEBERMENSCH.cmd) den Server starten. Mit Strg+C lässt er sich beenden.
 
-## Lizenzen und Quellen
+## Lizenzen
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Das bearbeitete Anatomiemodell und seine Darstellungen in Screenshots und Videos stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die [Anatomie-Quellen und Bearbeitungen](assets/anatomy/atlas/ATTRIBUTION.md) und die [Hinweise zu Drittmaterial und Schriftlizenzen](docs/THIRD-PARTY-NOTICES.md) sind im Repository dokumentiert.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Das bearbeitete Anatomiemodell, die daraus gerenderten Bilder und die Anatomie in den Vorschauen stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Grundlage sind Fit Mit With, Z-Anatomy und BodyParts3D. Details enthalten die [Modellnachweise](assets/anatomy/atlas/ATTRIBUTION.md) und die [Quellen und Schriftlizenzen](docs/THIRD-PARTY-NOTICES.md).

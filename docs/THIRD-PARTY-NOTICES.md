@@ -1,14 +1,16 @@
 # Herkunft und Lizenzen
 
-Der Projektcode steht unter der vorhandenen MIT-Lizenz von Alubis45123. Die SVG-Wortmarke, das PWA-Zeichen und die Schrift **Orbital Numerals** wurden für dieses Projekt gezeichnet. Die Ziffernquelle steht in `tools/make-digits.py`. Sie benötigt zur erneuten Erzeugung fontTools. Die App lädt die fertige TrueType-Datei unter dem bestehenden Dateinamen.
+Der Projektcode steht unter der vorhandenen MIT-Lizenz von Alubis45123. Die SVG-Wortmarke, das PWA-Zeichen und die Schrift **Orbital Numerals** wurden für dieses Projekt gezeichnet. Die Ziffernquelle steht in `tools/make-digits.py`. Sie benötigt zur erneuten Erzeugung fontTools. Die frühere Ziffernschrift bleibt im Archiv. Version 3.0 verwendet Manrope.
 
-## Mit der Anwendung ausgeliefert
+Die öffentliche Fassung erzeugt alle Klänge mit Web Audio. Sie enthält keine externen Tonaufnahmen. Die Texturen für Nebel und Planeten entstehen mit dem [Texturskript](../tools/living-textures.py).
+
+## Bestandteile im Repository
 
 | Bestandteil | Quelle und Nutzung | Lizenz |
 | --- | --- | --- |
-| Space Grotesk, variables Latin-Subset | Unveränderte WOFF2-Datei aus Google Fonts. [Upstream](https://github.com/floriankarsten/space-grotesk) | SIL OFL 1.1. [Lizenz](../assets/fonts/SpaceGrotesk-OFL.txt) |
-| Michroma, Latin-Subset | Unveränderte WOFF2-Datei aus Google Fonts. [Upstream](https://github.com/googlefonts/Michroma-font) | SIL OFL 1.1. [Lizenz](../assets/fonts/Michroma-OFL.txt) |
-| Manrope, Archivbestand, variables Latin-Subset | Unveränderte Datei aus dem vorhandenen lokalen Paket `@fontsource-variable/manrope` 5.3.0. Historischer Assetbestand. [Upstream](https://github.com/sharanda/manrope) | SIL Open Font License 1.1. Copyright 2019 The Manrope Project Authors. Volltext in [Manrope-OFL.txt](../assets/fonts/Manrope-OFL.txt) |
+| Space Grotesk, archiviertes variables Latin-Subset | Unveränderte WOFF2-Datei aus Google Fonts. [Upstream](https://github.com/floriankarsten/space-grotesk) | SIL OFL 1.1. [Lizenz](../assets/fonts/SpaceGrotesk-OFL.txt) |
+| Michroma, archiviertes Latin-Subset | Unveränderte WOFF2-Datei aus Google Fonts. [Upstream](https://github.com/googlefonts/Michroma-font) | SIL OFL 1.1. [Lizenz](../assets/fonts/Michroma-OFL.txt) |
+| Manrope, aktive Schrift, variables Latin-Subset | Unveränderte Datei aus dem vorhandenen lokalen Paket `@fontsource-variable/manrope` 5.3.0. [Upstream](https://github.com/sharanda/manrope) | SIL Open Font License 1.1. Copyright 2019 The Manrope Project Authors. Volltext in [Manrope-OFL.txt](../assets/fonts/Manrope-OFL.txt) |
 | Anatomiemodell und daraus gerenderte Ersatzbilder | Fit Mit With, Z-Anatomy, BodyParts3D. [Herkunft und Änderungen](../assets/anatomy/atlas/ATTRIBUTION.md) | CC BY-SA 4.0. [Lizenz](../assets/anatomy/atlas/MODEL-LICENSE.txt) |
 | Trainingswoche, Übersetzungen und bestehende Geschäftsregeln | [Ursprünglicher Projektstand](https://github.com/Alubis45123/Mein-Trainingsplan/tree/85532fee4d3183f628577439adf072f626678290) | [MIT](../LICENSE) |
 

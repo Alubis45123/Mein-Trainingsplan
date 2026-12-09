@@ -6,6 +6,20 @@ Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeig
 
 ![Drei Ansichten von ÜBERMENSCH 3.0 auf hellem Hintergrund: Trainingsplan mit markierten Muskeln, Satzpausentimer und Dashboard mit Gewichtsverlauf](docs/portfolio/social-preview.png)
 
+## App installieren
+
+ÜBERMENSCH lässt sich kostenlos direkt aus dem Browser installieren. Kein App Store, kein Download des Quellcodes und kein Benutzerkonto erforderlich.
+
+**[App öffnen und installieren](https://alubis45123.github.io/Mein-Trainingsplan/)**
+
+| Gerät | Installation |
+| --- | --- |
+| iPhone · Safari | Teilen → Zum Home-Bildschirm → ggf. „Als Web-App öffnen“ aktivieren → Hinzufügen. |
+| Android · Chrome | Menü (⋮) → App installieren bzw. Installieren und Verknüpfung erstellen → Installieren. |
+| Windows · Chrome / Edge | Installationssymbol in der Adressleiste wählen oder im Browsermenü die Website als App installieren. |
+
+Anschließend lässt sich ÜBERMENSCH über das App-Symbol starten. Nach dem ersten vollständigen Laden und Einrichten des Offline-Caches funktioniert die App auch ohne Internet. Die Menübezeichnungen können je nach Browser und Version abweichen.
+
 ## App-Vorschau
 
 [Training](docs/living/training.png) · [Dashboard](docs/living/dashboard.png) · [Satzpausentimer](docs/living/timer.png) · [Gewichtsverlauf](docs/living/weight.png) · [Ton und Bewegung](docs/living/settings.png)

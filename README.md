@@ -1,79 +1,66 @@
-# ÜBERMENSCH – Living Universe 🌌
+<a href="https://alubis45123.github.io/Mein-Trainingsplan/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/portfolio/mobile-preview.png">
+    <img src="docs/portfolio/social-preview.png" width="100%" alt="ÜBERMENSCH – Living Universe öffnen. Der Dienstagsplan zeigt Rücken und Bizeps, der Satzpausentimer steht auf 90 Sekunden.">
+  </picture>
+</a>
 
-Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeigt die Muskelgruppen des Tagesplans. Ein Satzpausentimer und ein lokaler Gewichtsverlauf ergänzen den Wochenplan.
+**[App öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Kurzfilm](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4) · [Handy-Demo](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4) · [Installation](#installation) · [Technik und Tests](#technik-und-tests)
 
-**[Live-Demo öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Technik und Tests](docs/living/README.md)
+**ÜBERMENSCH – Living Universe** ist eine installierbare Web-App für Krafttraining. Jeder Planet steht für einen Wochentag. Tippst du auf Dienstag, zeigt dir das 3D-Modell die beanspruchten Rücken- und Armmuskeln. Zwischen den Sätzen zählt ein Ring um ein schwarzes Loch die Sekunden bis zum nächsten Satz.
 
-## Enter Your Universe · Kurzfilm
+Die App funktioniert ohne Konto und nach der ersten Einrichtung auch offline. Deine Gewichtsdaten bleiben im verwendeten Browserprofil.
 
-Sieben Planeten, eine Trainingswoche. Die Kamera taucht durch das Smartphone-Display in den Wochenplan ein. Am Ende des Flugs verwandelt sich ein schwarzes Loch in den Satzpausentimer der App.
+[![Kurzfilm Enter Your Universe abspielen. Die leuchtende Scheibe eines schwarzen Lochs wird zum Pausentimer.](docs/portfolio/film-cover.webp)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)
 
-**[▶ Film abspielen · 64 Sekunden · Full HD mit Ton](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)**
-
-[![Kurzfilm abspielen. Sieben Planeten vor dem Band der Milchstraße.](docs/living-preview/enter-your-universe.webp)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)
-
-Der Film verbindet echte App-Aufnahmen mit digital inszenierten Szenen. Der Gewichtsverlauf zeigt Beispieldaten. [Filmquellen und Lizenzen](docs/THIRD-PARTY-NOTICES.md#kurzfilm-enter-your-universe)
-
-**[App in Aktion · 42 Sekunden Handyaufnahme mit Ton](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)** · Interaktive Anatomie, Gewichtsverlauf und Satzpausentimer.
-
-## App installieren
-
-ÜBERMENSCH lässt sich kostenlos direkt aus dem Browser installieren. Kein App Store, kein Download des Quellcodes und kein Benutzerkonto erforderlich.
-
-**[App öffnen und installieren](https://alubis45123.github.io/Mein-Trainingsplan/)**
-
-| Gerät | Installation |
-| --- | --- |
-| iPhone · Safari | Teilen → Zum Home-Bildschirm → ggf. „Als Web-App öffnen“ aktivieren → Hinzufügen. |
-| Android · Chrome | Menü (⋮) → App installieren bzw. Installieren und Verknüpfung erstellen → Installieren. |
-| Windows · Chrome / Edge | Installationssymbol in der Adressleiste wählen oder im Browsermenü die Website als App installieren. |
-
-Anschließend lässt sich ÜBERMENSCH über das App-Symbol starten. Nach dem ersten vollständigen Laden und Einrichten des Offline-Caches funktioniert die App auch ohne Internet. Die Menübezeichnungen können je nach Browser und Version abweichen.
+**[Enter Your Universe](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)** verbindet echte App-Aufnahmen mit einem inszenierten Raumflug (64 Sekunden, Full HD mit Ton). Die **[Handyaufnahme](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)** zeigt die Bedienung direkt auf dem Smartphone (42 Sekunden).
 
 ## App-Vorschau
 
-![Drei Ansichten von ÜBERMENSCH 3.0 auf hellem Hintergrund: Trainingsplan mit markierten Muskeln, Satzpausentimer und Dashboard mit Gewichtsverlauf](docs/portfolio/social-preview.png)
+<p>
+  <a href="docs/living/training.png"><img src="docs/living/training.png" width="32%" alt="Trainingsplan mit markierter Schulter und Brust"></a>
+  <a href="docs/living/timer.png"><img src="docs/living/timer.png" width="32%" alt="Satzpause mit Countdown und vier Zeitvorgaben"></a>
+  <a href="docs/living/dashboard.png"><img src="docs/living/dashboard.png" width="32%" alt="Dashboard mit aktuellem Gewicht und Verlauf aus sechs Beispielmessungen"></a>
+</p>
 
-[Training](docs/living/training.png) · [Dashboard](docs/living/dashboard.png) · [Satzpausentimer](docs/living/timer.png) · [Gewichtsverlauf](docs/living/weight.png) · [Ton und Bewegung](docs/living/settings.png)
+- **[Training](docs/living/training.png)** · Fünf Trainingstage und zwei Ruhetage. Vorder- und Rückansicht zeigen, welche Muskelgruppen am gewählten Tag im Fokus stehen.
+- **[Satzpause](docs/living/timer.png)** · Der Countdown läuft beim Wechsel der Ansicht weiter. Nach dem Neuladen berechnet die App die Restzeit aus der gespeicherten Zielzeit.
+- **[Gewichtsverlauf](docs/living/weight.png)** · Pro Tag lässt sich ein Gewicht eintragen. Im [Dashboard](docs/living/dashboard.png) zeigen die Abstände der Messpunkte, wie viel Zeit zwischen zwei Einträgen liegt.
 
-Die Screenshots zeigen die echte App mit Beispieldaten. Beim ersten Start ist der Gewichtsverlauf leer.
+Die Abbildungen zeigen Beispieldaten. Beim ersten Start ist der Gewichtsverlauf leer. Unter [Ton und Bewegung](docs/living/settings.png) kannst du die Animationen reduzieren und die standardmäßig ausgeschalteten Klänge aktivieren.
 
-- **Trainingswoche.** Sieben Planeten öffnen den jeweiligen Tag. Das Anatomiemodell markiert die beanspruchten Muskelgruppen in Vorder- und Rückansicht.
-- **Satzpause.** Der Countdown läuft beim Wechsel der Ansicht weiter. Nach dem Neuladen berechnet die App die Restzeit aus der gespeicherten Zielzeit.
-- **Gewichtsverlauf.** Ein SVG-Diagramm bildet die tatsächlichen Zeitabstände zwischen Messungen ab. Pro lokalem Kalendertag speichert die App einen Wert.
+## Installation
 
-## Tech-Stack
+Öffne die [App](https://alubis45123.github.io/Mein-Trainingsplan/) einmal mit Internetverbindung und warte, bis sie vollständig geladen ist. Die Installation ist kostenlos und optional.
+
+| Gerät | Im Browser installieren |
+| --- | --- |
+| iPhone · Safari | Teilen → Zum Home-Bildschirm → ggf. „Als Web-App öffnen“ aktivieren → Hinzufügen |
+| Android · Chrome | Menü (⋮) → App installieren bzw. Zum Startbildschirm hinzufügen |
+| Windows · Chrome oder Edge | Installationssymbol in der Adressleiste wählen oder die App über das Browsermenü installieren |
+
+**Lokale Daten** · Die App speichert Gewichte, Sprache, Einstellungen und Timer im jeweiligen Browserprofil. Sie hat keinen eigenen Anwendungsserver. Wenn du die Websitedaten löschst, können deine Einträge verloren gehen.
+
+## Technik und Tests
+
+Die Oberfläche besteht aus HTML, CSS und JavaScript-Modulen. Die App unterstützt Deutsch und Englisch und lässt sich ohne Build-Schritt starten.
 
 | Bereich | Umsetzung |
 | --- | --- |
-| Oberfläche | HTML, CSS, JavaScript-Module und SVG. Die App ist für Mobilgeräte ausgelegt und auf Deutsch und Englisch verfügbar. |
-| Grafik und Klang | Canvas 2D für Planetenszene und Sternenhintergrund. WebGL2 und GLSL für Anatomie und animierten Timer. Web Audio erzeugt optionale Klänge im Browser. |
-| Progressive Web App | Web App Manifest, Service Worker und Cache Storage. GitHub Pages liefert die App direkt aus dem Repository aus. |
-| Qualitätssicherung | Node.js-Test-Runner und Playwright mit Chromium und Microsoft Edge. |
+| [Wochenplan](src/plan.js) und [Navigation](src/graphics/universe.js) | Canvas 2D zeichnet Planeten und Sterne. Die Navigation funktioniert per Berührung oder Maus. Optional reagiert die Szene auf die Neigung des Geräts. |
+| [3D-Anatomie](src/graphics/anatomy-scene.js) | WebGL2 hebt die Muskelregionen des Tages hervor. Ohne WebGL2 erscheinen vorab gerenderte Ansichten. |
+| [Timer](src/timer.js) und [Grafik](src/graphics/accretion.frag) | Der Timer arbeitet mit einer Zielzeit. Ein GLSL-Shader zeichnet die Akkretionsscheibe. |
+| [Messwerte](src/measurements/data.js) und [Diagramm](src/measurements/landscape.js) | Das Datenmodell ordnet die Werte nach lokalem Datum. SVG bildet die Zeitachse ab. |
+| [Offline-Betrieb](sw.js) und [Installation](manifest.webmanifest) | Der Service Worker hält die App-Dateien in Cache Storage vor. GitHub Pages liefert die statischen Dateien aus. |
+| [Klang](src/audio.js) | Web Audio erzeugt die Umgebungsgeräusche und kurzen Rückmeldungen direkt im Browser. |
 
-## Architektur
+**Dokumentierter Teststand vom 9. Dezember 2026** · 29 von 29 Tests mit Node.js und Chromium sowie 4 von 4 ergänzende Tests in Edge bestanden. Geprüft wurden unter anderem responsive Layouts, Offline-Start, Updates mit vorhandenen Daten und simulierte Sensorereignisse. Die [Tests zum Wochenplan](tests/training.test.mjs) vergleichen beide Sprachfassungen mit dem ursprünglichen Plan im Git-Verlauf.
 
-| Baustein | Technische Entscheidung |
-| --- | --- |
-| [Oberfläche](src/app.js) und [Wochenplan](src/plan.js) | Die Oberfläche verwaltet Navigation und Sprache. Der Wochenplan liefert die Daten für beide Sprachfassungen. |
-| [Anatomie](src/graphics/anatomy-scene.js) und [Planetenszene](src/graphics/universe.js) | Die Anatomie ordnet dem Trainingsplan renderbare Muskelregionen zu. Bei fehlendem WebGL2 stehen vorab gerenderte Anatomieansichten zur Verfügung. Die Planetenszene unterstützt Berührung, optionale Geräteneigung und reduzierte Bewegung. |
-| [Timer](src/timer.js) und [GLSL-Shader](src/graphics/accretion.frag) | Der Timer berechnet die Restzeit aus einer Zielzeit. Ein separater Shader rendert die Akkretionsscheibe. |
-| [Gewichtsdaten](src/measurements/data.js) und [Diagramm](src/measurements/landscape.js) | Das Datenmodell organisiert Messwerte nach lokalem Datum. Das SVG-Diagramm positioniert die Werte auf einer Zeitachse. |
-| [Service Worker](sw.js) und [Manifest](manifest.webmanifest) | Der Service Worker hält Laufzeitdateien lokal vor. Das Manifest ermöglicht die Installation in unterstützten Browsern. |
+Auf physischen iPhones und Android-Geräten stehen unter anderem Installation, Offline-Start, Sensorfreigaben, Haptik und Laufzeitverhalten noch aus.
 
-Ich habe das Projekt mit KI-Unterstützung bei Umsetzung, Grafik, Tests und Dokumentation weiterentwickelt. Die [Tests zum Trainingsplan](tests/training.test.mjs) vergleichen beide Sprachfassungen mit dem ursprünglichen Plan im Git-Verlauf.
+[Technische Dokumentation](docs/living/README.md) · [Tests wiederholen](docs/living/README.md#tests-wiederholen)
 
-## Qualitätssicherung
-
-Für die öffentliche Fassung wurden **29 von 29 Tests mit Node.js und Chromium** sowie **4 von 4 ergänzende Tests in Microsoft Edge** dokumentiert. Die Desktop-Tests prüfen unter anderem responsive Layouts, Offline-Start, Updates mit vorhandenen Daten und simulierte Sensorereignisse.
-
-**Geräteprüfung offen.** Installation, Offline-Start, reale Sensorfreigaben, Haptik und Laufzeitverhalten auf physischen Android-Geräten und iPhones stehen noch aus.
-
-[Prüfumfang und Befehle zum Nachtesten](docs/living/README.md#tests-wiederholen)
-
-## Lokal starten
-
-Mit Git und Python 3 lässt sich die App ohne Build-Schritt starten.
+### Lokal starten
 
 ```sh
 git clone https://github.com/Alubis45123/Mein-Trainingsplan.git
@@ -83,12 +70,10 @@ python -m http.server 8765 --bind 127.0.0.1
 
 [Lokale App öffnen](http://127.0.0.1:8765/). Unter Windows steht auch [Start-UEBERMENSCH.cmd](Start-UEBERMENSCH.cmd) zur Verfügung.
 
-## Datenschutz und Offline-Nutzung
+## Mitwirkung und Lizenzen
 
-Gewichte, Sprache, Pausentimer und Einstellungen bleiben im jeweiligen Browserprofil. Die App verwendet keinen eigenen Anwendungsserver und benötigt kein Konto. GitHub Pages liefert die Dateien aus. Wer die Websitedaten löscht, kann den Gewichtsverlauf verlieren.
+Ich habe die App mit KI-Unterstützung bei Umsetzung, Grafik, Tests und Dokumentation weiterentwickelt. Das Titelbild kombiniert echte App-Ansichten mit einem KI-generierten Hintergrund.
 
-Nach dem ersten vollständigen Laden und dem Einrichten des Offline-Caches lässt sich die App auch ohne Internetverbindung starten. Ton und Geräteneigung sind beim ersten Start ausgeschaltet. Die öffentliche App erzeugt ihre Klänge synthetisch über [Web Audio](src/audio.js).
+Der Code steht unter der [MIT-Lizenz](LICENSE). Das bearbeitete Modell und die Anatomieanteile in Bildern und Film stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die [Modellnachweise](assets/anatomy/atlas/ATTRIBUTION.md) nennen Fit Mit With, Z-Anatomy und BodyParts3D und dokumentieren die Bearbeitung.
 
-## Lizenzen
-
-Der Code steht unter der [MIT-Lizenz](LICENSE). Das bearbeitete Anatomiemodell, seine gerenderten Ansichten und der Anatomieanteil in den Projektvorschauen stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die [Modellnachweise](assets/anatomy/atlas/ATTRIBUTION.md) nennen Fit Mit With, Z-Anatomy und BodyParts3D und dokumentieren die Bearbeitung. Die [Drittanbieterhinweise](docs/THIRD-PARTY-NOTICES.md) enthalten die Schriftlizenzen und weitere Quellen.
+[Filmquellen und Lizenzen](docs/THIRD-PARTY-NOTICES.md#kurzfilm-enter-your-universe) · [Schriften und weitere Quellen](docs/THIRD-PARTY-NOTICES.md)

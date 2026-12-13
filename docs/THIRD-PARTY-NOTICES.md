@@ -18,11 +18,16 @@ Die sieben Planeten, der Sternenhintergrund, die Messskala mit dem eigens berech
 
 Das Modell, die abgeleiteten Atlasbilder und der Anatomieanteil in Projektvorschauen stehen unter CC BY-SA 4.0. Das gilt auch für den Anatomieanteil in den Screenshots und Videos. [Namensnennung und Änderungen](../assets/anatomy/atlas/ATTRIBUTION.md)
 
+## App-Vorschau
+
+Die beiden Titelbilder der Projektübersicht kombinieren die Originalansichten von Training und Satzpause mit dem App-Symbol und einem KI-generierten Planetenhorizont. Die Bildschirmaufnahmen wurden skaliert und in perspektivische Geräterahmen gesetzt. Die Anatomieanteile stehen weiterhin unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die [Modellnachweise](../assets/anatomy/atlas/ATTRIBUTION.md) nennen Fit Mit With, Z-Anatomy und BodyParts3D © The Database Center for Life Science.
+
 ## Kurzfilm Enter Your Universe
 
 Der [Kurzfilm](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4) verbindet die Bildschirmaufnahme der App mit einer digital gestalteten Morgenszene und einem simulierten Raumflug. Die App selbst bleibt unverändert. Musik und Umgebungsgeräusche wurden für den Film synthetisch erzeugt. Die App-Klänge stammen aus der Handyaufnahme und dem Web-Audio-Code des Projekts.
 
-- **Planeten, Ringe und Milchstraße im Film und im Vorschaubild** · [Solar Textures von Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die Karten wurden zugeschnitten, farblich angepasst, auf räumliche Modelle projiziert und mit Licht- und Partikeleffekten kombiniert.
+- **Vorschaubilder** · Das Filmbanner in der README zeigt einen Ausschnitt der eigenen Schwarzlochsimulation bei 45,4 Sekunden. Das [Planetenmotiv](living-preview/enter-your-universe.webp) stammt aus dem Weltraumflug.
+- **Planeten, Ringe und Milchstraße im Film und im Planetenmotiv** · [Solar Textures von Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die Karten wurden zugeschnitten, farblich angepasst, auf räumliche Modelle projiziert und mit Licht- und Partikeleffekten kombiniert.
 - **Anatomie im Film** · Fit Mit With, Z-Anatomy und BodyParts3D © The Database Center for Life Science. Die [Modellnachweise](../assets/anatomy/atlas/ATTRIBUTION.md) dokumentieren Herkunft und frühere Änderungen. Für den Film wurden die App-Ansichten zugeschnitten, teilweise verlangsamt und auf ein virtuelles Display projiziert. Der bearbeitete Anatomieanteil steht unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Zimmer und Tisch** · [Hotel Room](https://polyhaven.com/a/hotel_room) von Greg Zaal und [Wood Table 001](https://polyhaven.com/a/wood_table_001) von Dimitrios Savva und Rico Cilliers, [Poly Haven, CC0](https://polyhaven.com/license).
 

@@ -4,13 +4,17 @@ Eine mobile Progressive Web App für Krafttraining. Interaktive 3D-Anatomie zeig
 
 **[Live-Demo öffnen](https://alubis45123.github.io/Mein-Trainingsplan/)** · [Technik und Tests](docs/living/README.md)
 
-## Videodemo
+## Enter Your Universe · Kurzfilm
 
-In meiner Handyaufnahme zeige ich die interaktive Anatomie, den Gewichtsverlauf und den Satzpausentimer.
+Sieben Planeten, eine Trainingswoche. Die Kamera taucht durch das Smartphone-Display in den Wochenplan ein. Am Ende des Flugs verwandelt sich ein schwarzes Loch in den Satzpausentimer der App.
 
-**[Videodemo abspielen (42 Sekunden mit Ton)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)**
+**[▶ Film abspielen · 64 Sekunden · Full HD mit Ton](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)**
 
-[![Videodemo abspielen. Trainingsplan und Satzpausentimer in der mobilen App.](docs/living-preview/uebermensch-demo-cover.webp)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)
+[![Kurzfilm abspielen. Sieben Planeten vor dem Band der Milchstraße.](docs/living-preview/enter-your-universe.webp)](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/enter-your-universe.mp4)
+
+Der Film verbindet echte App-Aufnahmen mit digital inszenierten Szenen. Der Gewichtsverlauf zeigt Beispieldaten. [Filmquellen und Lizenzen](docs/THIRD-PARTY-NOTICES.md#kurzfilm-enter-your-universe)
+
+**[App in Aktion · 42 Sekunden Handyaufnahme mit Ton](https://alubis45123.github.io/Mein-Trainingsplan/docs/living-preview/uebermensch-demo.mp4)** · Interaktive Anatomie, Gewichtsverlauf und Satzpausentimer.
 
 ## App installieren
 
